@@ -1,0 +1,37 @@
+seed: 61
+data:
+  root: outputs/dataset
+  num_samples: 10000
+  splits: [8000, 1000, 1000]
+  min_nodes: 32
+  max_nodes: 128
+  density_low: 0.75
+  density_high: 0.90
+  aspect_low: 0.25
+  aspect_high: 1.0
+  size_scale: 0.08
+  size_min: 0.02
+  size_max: 0.35
+  scale_low: 0.05
+  scale_high: 1.6
+  max_edge_probability: 0.9
+  edge_multiplier: 0.0212
+  edge_exponent: -1.42
+model:
+  hidden_dim: 512
+  depth: 12
+  heads: 8
+  graph_layers: 3
+  fourier_dim: 64
+  dropout: 0.0
+train:
+  output_dir: outputs/runs/large_10k
+  batch_size: 64
+  epochs: 100
+  learning_rate: 0.0002
+  weight_decay: 0.01
+  ema_decay: 0.999
+  num_workers: 4
+  sample_steps: 50
+  eval_every: 10
+  max_train_samples: null
