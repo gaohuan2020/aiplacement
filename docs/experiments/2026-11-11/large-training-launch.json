@@ -1,0 +1,101 @@
+{
+  "snapshot_time_utc": "2026-11-11T05:59:50.701785+00:00",
+  "note": "In-progress job snapshot, not final test results. First validation uses different graphs and model size from the small-data experiments.",
+  "config": {
+    "dataset": "data/processed/matched-large-30k",
+    "output": "results/large-matched-medium-100k",
+    "device": "cuda",
+    "size": "medium",
+    "conditioning_v2": true,
+    "seed": 0,
+    "lr": 0.0002,
+    "batch_size": 16,
+    "target_steps": 100000,
+    "milestones": [
+      1000,
+      10000,
+      20000,
+      30000,
+      40000,
+      50000,
+      60000,
+      70000,
+      80000,
+      90000,
+      100000
+    ],
+    "cache_size": 128,
+    "validation_every": 1000,
+    "validation_samples": 30,
+    "layout_validation_graphs": 30,
+    "layout_validation_seeds": 3,
+    "sampling_steps": 50,
+    "test_graphs": 900,
+    "test_seeds": 3
+  },
+  "dataset_counts": {
+    "train": 30000,
+    "val": 900,
+    "test": 900
+  },
+  "dataset_manifest_sha256": "132e0fbb5b5ab92101df009007c6d213fffd42c3367ea2fc8bcd989729a1eee6",
+  "first_layout_validation": {
+    "samples": 90,
+    "trained_steps": 1000,
+    "raw_legality_mean": 0.8653556996075477,
+    "final_legal_rate": 0.4444444444444444,
+    "final_legal_count": 40,
+    "legal_hpwl_ratio_mean": 1.2675147611795636,
+    "checkpoint_sha256": "a744663c7dca5d90bee004e098187a9bf939e166deb32c4cd0caec82cf5e4242",
+    "by_nodes": {
+      "32": {
+        "samples": 30,
+        "final_legal_count": 5
+      },
+      "64": {
+        "samples": 30,
+        "final_legal_count": 20
+      },
+      "128": {
+        "samples": 30,
+        "final_legal_count": 15
+      }
+    },
+    "hpwl_ratio_mean": 1.32531624585375,
+    "config": {
+      "dataset": "data/processed/matched-large-30k",
+      "checkpoint": "results/large-matched-medium-100k/step-1000.pt",
+      "output": "results/large-matched-medium-100k/validation-step-1000",
+      "split": "val",
+      "limit": 30,
+      "samples": 3,
+      "steps": 50,
+      "guidance": "joint",
+      "device": "cuda",
+      "balanced": true
+    }
+  },
+  "phase_at_snapshot": "training",
+  "saved_step_at_snapshot": 2000,
+  "source_sha256": {
+    "src/ai_placement/__init__.py": "b07e3fd880b8789405b082d602c20c6cc11e9221a5ca2c43ec7b1314c63283b4",
+    "src/ai_placement/cli.py": "851cc59903efef9f4a0e1dcaef2adece7a42d5e90c62b4e2e97d9dd211d33c97",
+    "src/ai_placement/clustering.py": "417f62dd8fe8b1e9993a8e716d8e1c4e15ea08884a4be7b18968d091951f5e57",
+    "src/ai_placement/conditioning.py": "8ebf553412db7a93a42c5eb1973b097c065e219fc5af00ac61d62eb8474aabef",
+    "src/ai_placement/ct_bridge.py": "6f8e0b756e4540267101979a1216215bfa0ce4fcb5a7d86d21436ce3d34d98b3",
+    "src/ai_placement/ct_integration.py": "1e13ada5c7143f74967bcc2c66ed00c1acd0b52ddb86f27d6df30078bc6b6d08",
+    "src/ai_placement/diffusion.py": "9f9397cb181429bf43a7461626203d42523216dc1f96c344f3a20c3e6147b508",
+    "src/ai_placement/experiments.py": "813c8bf29da67471a87d7f47d0bdfe414ea90cd68348fe1ba3758a8235419166",
+    "src/ai_placement/hierarchy.py": "5a2ff536a2d2097ebcebd1292b3d541b881ce59d22ae16663157cfaa5ea7eb4b",
+    "src/ai_placement/io.py": "4db75831194b329c88260c47ab3106a0af6b1d5b35f9ad242d01d69041fd0dd8",
+    "src/ai_placement/legalize.py": "d57808f0f5f8f1e9e635c87ce237ece7b943e6abc800c4d8a799e7a7fe33df77",
+    "src/ai_placement/matched_data.py": "7bd4fdcfd60d4abfc4959af321290183ea4fa629c3e947162701839922b5372a",
+    "src/ai_placement/metrics.py": "77c19ab1a7146c75dc6a3b6ff51b2b0f5db8c5a1fec151fc730ebf39700c5e7c",
+    "src/ai_placement/netlist.py": "790bf4754c872b7e439c5820eb3436d855edb7c6d568bc5faf7ed57f7a1b30f3",
+    "src/ai_placement/refine.py": "bcb5ce1e543f6b6a62fccaf027709ae86983f613810f62a4e7884042ddcf8b74",
+    "src/ai_placement/synthetic.py": "8184209104d2233599153482f08ce0a6771f3f02552744a08075853d1ea57e22",
+    "src/ai_placement/training_data.py": "59a588a264ee6448d08f76640f745099e4333f08d6695415541e108154734727",
+    "scripts/run_large_training.py": "3632a6bf0a7f6b9af11e3d48442bfce6857ba6b417c6bf284dc2b9832aac5c01",
+    "scripts/evaluate_model.py": "727ec4290c2a08cd2345cafea776e1c95eb25474bd473bdfeafaec299fdc3913"
+  }
+}

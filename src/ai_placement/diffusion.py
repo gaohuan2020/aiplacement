@@ -24,42 +24,13 @@ UPSTREAM_SHA = "6973e90ee1afc345b56da486bbf7dc9772ada1a4"
 
 
 def condition(graph: Netlist, device="cpu", conditioning_v2=False) -> Data:
-    edges, attrs = [], []
-    scale = np.array([graph.width, graph.height])
-    for net in graph.nets:
-        src = net.pins[0]
-        for dst in net.pins[1:]:
-            if src.node == dst.node:
-                continue
-            a = np.r_[
-                np.array([src.dx, src.dy]) * 2 / scale, np.array([dst.dx, dst.dy]) * 2 / scale
-            ]
-            edges.extend([(src.node, dst.node), (dst.node, src.node)])
-            reverse = np.r_[a[2:], a[:2]]
-            if conditioning_v2:
-                weight = np.log1p(net.weight)
-                a = np.r_[a, weight]
-                reverse = np.r_[reverse, weight]
-            attrs.extend([a, reverse])
-    if not edges:  # Upstream BatchWrapper cannot reshape a zero-length edge_attr.
-        edges = [(0, 0)]
-        attrs = [np.zeros(5 if conditioning_v2 else 4)]
-    features = graph.sizes * 2 / scale
-    if conditioning_v2:
-        density = float(np.prod(graph.sizes, axis=1).sum() / scale.prod())
-        features = np.c_[
-            features,
-            [n.kind == "macro" for n in graph.nodes],
-            [n.kind in ("stdcell", "soft_macro") for n in graph.nodes],
-            np.full(len(graph.nodes), np.log(graph.width / graph.height)),
-            np.full(len(graph.nodes), density),
-        ]
+    from .conditioning import condition_arrays
+
     return Data(
-        x=torch.tensor(features, dtype=torch.float32, device=device),
-        edge_index=torch.tensor(edges, dtype=torch.long, device=device).T.contiguous(),
-        edge_attr=torch.tensor(np.array(attrs), dtype=torch.float32, device=device),
-        fixed=torch.tensor(graph.fixed, device=device),
-        reference=torch.tensor(graph.positions * 2 / scale - 1, dtype=torch.float32, device=device),
+        **{
+            k: torch.as_tensor(v, device=device)
+            for k, v in condition_arrays(graph, conditioning_v2).items()
+        }
     )
 
 
@@ -256,10 +227,16 @@ def train(
     device=None,
     resume=None,
     upstream="vendor/chipdiffusion",
+    cache_size=128,
+    validation_every=50,
+    validation_samples=8,
+    validation_balanced=False,
     **ablations,
 ):
-    if steps < 1 or batch_size < 1:
-        raise ValueError("Positive training steps and batch size required")
+    if min(steps, batch_size, cache_size, validation_every, validation_samples) < 1:
+        raise ValueError(
+            "Positive training steps, batch size, cache and validation settings required"
+        )
     device = device or "cuda"
     if device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA training requested but no CUDA device is available")
@@ -278,16 +255,16 @@ def train(
         raise ValueError("Train/val structural leakage detected")
     if {r["parent_id"] for r in train_records} & {r["parent_id"] for r in val_records}:
         raise ValueError("Train/val parent circuit leakage detected")
-    graphs = [Netlist.load(root / r["path"]) for r in train_records]
-    for record, graph in zip(train_records, graphs, strict=True):
-        if graph.fingerprint() != record["fingerprint"]:
-            raise ValueError(f"Dataset changed since manifest was written: {record['path']}")
-    if any(len(g.nodes) > 128 for g in graphs):
+    if any(r["nodes"] > 128 for r in train_records):
         raise ValueError("Training graph exceeds 128-node budget")
-    if any(g.fixed.all() for g in graphs):
-        raise ValueError("Training requires movable objects in every graph")
+    from .training_data import ConditionCache, validation_records
+
     conditioning_v2 = ablations.get("conditioning_v2", False)
-    conds = [condition(g, device, conditioning_v2) for g in graphs]
+    cache = ConditionCache(root, device, conditioning_v2, capacity=cache_size)
+    val_conds = [
+        cache.get(r)
+        for r in validation_records(val_records, validation_samples, validation_balanced)
+    ]
     model = Denoiser(size, device, upstream, **ablations)
     if str(next(model.parameters()).device).split(":")[0] != device:
         raise RuntimeError("Model parameters are not on the requested training device")
@@ -316,7 +293,7 @@ def train(
     start = time.perf_counter()
     for step in range(1, steps + 1):
         model.train()
-        cond = conds[int(rng.integers(len(conds)))]
+        cond = cache.get(train_records[int(rng.integers(len(train_records)))])
         x0 = cond.reference.unsqueeze(0).expand(batch_size, -1, -1)
         t = torch.randint(0, 1000, (batch_size,), device=device)
         noise = torch.randn_like(x0)
@@ -331,14 +308,13 @@ def train(
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
-        if step == 1 or step % 50 == 0 or step == steps:
+        if step == 1 or (trained + step) % validation_every == 0 or step == steps:
             model.eval()
             # Independent validation noise and no gradient update on held-out graphs.
             with torch.no_grad(), torch.random.fork_rng(devices=[0] if device == "cuda" else []):
                 torch.manual_seed(12345)
                 val_losses = []
-                for r in val_records[:8]:
-                    c = condition(Netlist.load(root / r["path"]), device, conditioning_v2)
+                for c in val_conds:
                     tval = torch.tensor([500], device=device)
                     eps = torch.randn((1, len(c.x), 2), device=device)
                     a = alpha[tval][:, None, None]
@@ -363,6 +339,14 @@ def train(
                 "trained_steps": trained + step,
                 "dataset_manifest": manifest,
                 "seed": seed,
+                "training_config": {
+                    "batch_size": batch_size,
+                    "lr": lr,
+                    "cache_size": cache_size,
+                    "validation_every": validation_every,
+                    "validation_samples": validation_samples,
+                    "validation_balanced": validation_balanced,
+                },
                 "training_device": device,
                 "gpu_name": torch.cuda.get_device_name() if device == "cuda" else None,
                 "torch_version": str(torch.__version__),
@@ -385,11 +369,35 @@ def train(
             temporary = output / "latest.tmp"
             torch.save(payload, temporary)
             temporary.replace(output / "latest.pt")
+            if record["val_loss"] <= min(r["val_loss"] for r in history):
+                import shutil
+
+                shutil.copyfile(output / "latest.pt", output / "best-denoising.pt")
             (output / "history.json").write_text(json.dumps(history, indent=2) + "\n")
+            progress = output / "progress.tmp"
+            progress.write_text(
+                json.dumps(
+                    record
+                    | {
+                        "device": device,
+                        "training_graphs": len(train_records),
+                        "cache_resident": len(cache.items),
+                    }
+                )
+                + "\n"
+            )
+            progress.replace(output / "progress.json")
     return {
         "checkpoint": str(output / "latest.pt"),
         "trained_steps": trained + steps,
         "parameters": sum(p.numel() for p in model.parameters()),
+        "training_graphs": len(train_records),
+        "condition_cache": {
+            "capacity": cache_size,
+            "resident": len(cache.items),
+            "hits": cache.hits,
+            "misses": cache.misses,
+        },
         "device": device,
         "gpu_name": torch.cuda.get_device_name() if device == "cuda" else None,
         "cuda_peak_allocated_mb": torch.cuda.max_memory_allocated() / 2**20

@@ -15,6 +15,7 @@
 - [初步实验指标](#初步实验指标)
 - [环境配置](#环境配置)
 - [如何运行](#如何运行)
+- [大规模 GPU 训练](#大规模-gpu-训练)
 - [Circuit Training 原生集成](#circuit-training-原生集成)
 - [作者原始实现入口](#作者原始实现入口)
 - [测试与目录结构](#测试与目录结构)
@@ -331,6 +332,8 @@ uv run --no-sync ai-placement train data/processed/my-matched \
 
 代码仓库不包含训练权重和完整生成数据。文档中的本机权重 `results/train-gpu-6000/latest.pt` 仅说明已有实验来源；新克隆应先按上述步骤构建数据与训练，不能直接假定这些文件存在。
 
+训练器按需加载数据，默认只缓存最多 128 张图的设备条件张量；验证条件另行保留。`--cache-size`、`--validation-every`、`--validation-samples` 可以控制资源与评测频率，`--validation-balanced` 让验证样本覆盖各节点规模。普通 JSON 数据在首次加载时校验结构指纹；下述大数据路径还支持预处理张量的 SHA-256 校验。
+
 ### 4. 独立测试与训练前后比较
 
 ```bash
@@ -373,6 +376,64 @@ uv run --no-sync ai-placement evaluate data/processed/my-design.json \
 ```
 
 `placement.npy` 的行顺序必须与规范网表的 `nodes` 顺序一致。`placed-netlist.json` 可作为后续 CT 硬宏位置交接文件。
+
+## 大规模 GPU 训练
+
+第一轮大规模配置见 [train-large-matched.yaml](configs/train-large-matched.yaml)。它与前述已完成的 6,000 步实验分开保存；**运行中的任务尚无最终性能结论**。
+
+| 项目 | 配置 |
+| --- | --- |
+| 数据 | 30,000 train + 900 val + 900 test；各规模数量相同 |
+| 节点规模 | 32 / 64 / 128，总数包含固定端口 |
+| 模型 | Medium AttGNN，增强条件，1,249,026 个参数 |
+| 训练 | 从头训练，目标 100,000 步，batch size 16，Adam，学习率 `2e-4`，种子 0 |
+| 数据种子 | 从 100,000 开始，与早期小数据实验分离 |
+| 缓存 | 最多 128 张训练图的 GPU 条件张量，不预加载整套数据到 GPU |
+| 去噪验证 | 每 1,000 步，30 张验证图，各规模 10 张，固定噪声 |
+| 布局验证 | 第 1,000 步与每 10,000 步；固定 30 张验证图 × 3 个种子，50 步 DDIM + joint 引导 |
+| 模型选择 | 优先最大化验证集严格合法数量；数量相同时比较合法结果的平均 HPWL ratio |
+| 最终测试 | 只在训练和模型选择结束后，对所选模型评测 900 张 test 图 × 3 个种子 |
+
+训练仍以 DDPM 噪声预测 MSE 为目标，尚未新增可行性损失或更改合法化算法。模型选择的合法结果均值可能受样本选择影响；进一步报告线长改善时，仍应比较相同且共同合法的图/种子组合。更大规模本身不保证合法率或线长改善。
+
+启动快照与第 1,000 步中间验证见 [large-training-launch.json](docs/experiments/2026-11-11/large-training-launch.json)：90 个验证图/种子组合中 40 个最终合法（44.4%）。新实验的电路、模型规模与早期小数据实验不同，该数值不能直接用来计算相对改进。
+
+### 数据准备
+
+```bash
+uv run --no-sync python scripts/generate_large_dataset.py \
+  --train 10000 --val 300 --test 300 --seed 100000 --workers 8 \
+  --output data/processed/matched-large-30k
+```
+
+数量仍按每个节点规模计算，总计 31,800 张图。本机实际生成约耗时 320 秒，压缩数据约 3.3 GiB。生成器使用多进程、进度 journal 与原子文件交接；中断后用相同命令继续。数据计划和源码哈希不一致时拒绝混用。
+
+每张图保留 `.json.gz` 完整规范网表用于物理评测，同时写入 `.npz` 条件张量用于训练。manifest 记录张量 SHA-256，加载时检查；张量数值已与原训练条件构建逐字段对照。最终 manifest 仅在全部样本生成并检查结构指纹唯一后发布。
+
+### 启动、查看与恢复
+
+```bash
+mkdir -p results/large-matched-medium-100k
+uv run --no-sync python scripts/run_large_training.py \
+  --config configs/train-large-matched.yaml \
+  > results/large-matched-medium-100k/runner.log 2>&1
+```
+
+命令会持续运行数小时，实际耗时取决于图连接密度、GPU 和验证开销。任务会拒绝同一输出目录的重复运行。当前本机任务以独立后台进程启动，关掉本次对话不会停止；重启机器后需要显式恢复。
+
+```bash
+# 阶段状态与最近一次保存的训练进度
+cat results/large-matched-medium-100k/status.json
+cat results/large-matched-medium-100k/progress.json
+tail -n 30 results/large-matched-medium-100k/runner.log
+
+# 仅在原任务已经停止后恢复
+uv run --no-sync python scripts/run_large_training.py \
+  --config configs/train-large-matched.yaml --resume \
+  >> results/large-matched-medium-100k/runner.log 2>&1
+```
+
+`latest.pt` 每次去噪验证后保存；`step-*.pt` 保留里程碑权重。`best-denoising.pt` 对应最低去噪验证损失，`best-layout.pt` 对应上述布局验证标准，二者可能不同。`layout-validation.json` 和 `best-layout-selection.json` 记录选择依据；最终测试位于 `test-best-layout/summary.json`。恢复时要求配置、训练源码、数据 manifest 和模型结构一致，优化器和随机状态一起恢复。
 
 ## Circuit Training 原生集成
 
@@ -477,7 +538,7 @@ uv lock --check
 uv lock --check --project runtimes/ct
 ```
 
-本机最近一次完整回归为 **41 passed**。覆盖八种 pin 方向、多端加权 HPWL、固定点、障碍、边界、格式与索引、簇成员、节点预算、参考坐标隔离、不可行装箱、严格权重加载、断点恢复，以及已安装后端的原生 CT / TILOS / DREAMPlace 集成。缺少可选运行时或源码时，相关集成测试会跳过，因此新环境的通过/跳过数可能不同。
+本机最近一次完整回归为 **43 passed**。覆盖八种 pin 方向、多端加权 HPWL、固定点、障碍、边界、格式与索引、簇成员、节点预算、参考坐标隔离、不可行装箱、严格权重加载、断点恢复，以及已安装后端的原生 CT / TILOS / DREAMPlace 集成。缺少可选运行时或源码时，相关集成测试会跳过，因此新环境的通过/跳过数可能不同。
 
 ```text
 src/ai_placement/               规范网表、导入导出、聚类、分层、扩散、合法化、细化、指标、CLI

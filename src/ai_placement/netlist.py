@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 from dataclasses import asdict, dataclass, field
@@ -85,11 +86,21 @@ class Netlist:
         self.validate()
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(asdict(self), indent=2, allow_nan=False) + "\n")
+        text = json.dumps(asdict(self), indent=2, allow_nan=False) + "\n"
+        if path.suffix == ".gz":
+            with gzip.open(path, "wt", encoding="utf-8", compresslevel=1) as stream:
+                stream.write(text)
+        else:
+            path.write_text(text)
 
     @classmethod
     def load(cls, path: str | Path) -> Netlist:
-        d = json.loads(Path(path).read_text())
+        path = Path(path)
+        if path.suffix == ".gz":
+            with gzip.open(path, "rt", encoding="utf-8") as stream:
+                d = json.load(stream)
+        else:
+            d = json.loads(path.read_text())
         d["nodes"] = [Node(**n) for n in d["nodes"]]
         d["nets"] = [
             Net(

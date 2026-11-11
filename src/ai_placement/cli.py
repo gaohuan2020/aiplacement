@@ -114,6 +114,10 @@ def main(argv=None):
         help="Training defaults to CUDA; unavailable CUDA is an error",
     )
     train.add_argument("--conditioning-v2", action="store_true")
+    train.add_argument("--cache-size", type=int, default=128)
+    train.add_argument("--validation-every", type=int, default=50)
+    train.add_argument("--validation-samples", type=int, default=8)
+    train.add_argument("--validation-balanced", action="store_true")
     for ablation in ["attention", "encodings", "mlp"]:
         train.add_argument(f"--no-{ablation}", action="store_true")
     run = sub.add_parser("experiment")
@@ -268,6 +272,10 @@ def main(argv=None):
             encodings=not args.no_encodings,
             mlp=not args.no_mlp,
             conditioning_v2=args.conditioning_v2,
+            cache_size=args.cache_size,
+            validation_every=args.validation_every,
+            validation_samples=args.validation_samples,
+            validation_balanced=args.validation_balanced,
         )
     else:
         from .experiments import run
