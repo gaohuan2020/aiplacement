@@ -1,0 +1,13 @@
+output: results/diffusion-smoke
+datasets:
+  - data/processed/synth256.json
+  - data/processed/toy.json
+budgets: [32, 64, 128]
+seeds: [0, 1, 2]
+partition_methods: [connectivity]
+initializers: [diffusion]
+checkpoint: results/train-small/latest.pt
+sampling_steps: 20
+guidance: [none, joint]
+context_nodes: 8
+device: cuda

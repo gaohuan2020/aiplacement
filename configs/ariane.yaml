@@ -1,0 +1,7 @@
+output: results/ariane
+datasets: [data/processed/ariane.json]
+budgets: [32, 64, 128]
+seeds: [0, 1, 2]
+partition_methods: [connectivity, random]
+initializers: [spectral]
+context_nodes: 8

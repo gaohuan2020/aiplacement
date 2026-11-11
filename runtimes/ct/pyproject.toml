@@ -1,0 +1,27 @@
+[project]
+name = "ai-placement-ct-runtime"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "tensorflow==2.21.0",
+  "numpy>=1.26,<2.3",
+  "absl-py>=2,<3",
+  "gin-config>=0.5,<0.6",
+  "sortedcontainers>=2.4,<3",
+  "timeout-decorator>=0.5,<0.6",
+  "matplotlib>=3.8,<4",
+  "scipy>=1.12,<2",
+  "shapely>=2,<3",
+]
+
+[dependency-groups]
+dreamplace = ["torch==2.9.1", "pyunpack>=0.3", "patool>=1.12", "cairocffi>=1.7",
+              "pkgconfig>=1.5", "pybind11>=2.12", "ninja>=1.11"]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }

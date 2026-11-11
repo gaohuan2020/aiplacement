@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+vendor/
+data/raw/*
+data/processed/*
+results/*
+!results/.gitkeep
+*.egg-info/
+dist/
+wandb/
+runtimes/ct/dreamplace-build.json
+.env
+.env.*
+!.env.example

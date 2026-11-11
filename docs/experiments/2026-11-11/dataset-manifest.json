@@ -1,0 +1,558 @@
+{
+  "version": 1,
+  "generator": "matched-v2",
+  "seed": 0,
+  "counts": [
+    32,
+    64,
+    128
+  ],
+  "samples": [
+    {
+      "path": "train/matched-32-0.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-0",
+      "fingerprint": "28fbacad30ec6d15749258786392e4a32655a0e0e01a5ef494f93245cf9f0738"
+    },
+    {
+      "path": "train/matched-32-1.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-1",
+      "fingerprint": "07b58dbda2107f4798bd9acdb0bbf686789d2fe3d970353559589ae9df08cd51"
+    },
+    {
+      "path": "train/matched-32-2.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-2",
+      "fingerprint": "cde55feadb127a4662002fa9d81e220a7b7789f3c605a2b3b9e7e6bcf577c47d"
+    },
+    {
+      "path": "train/matched-32-3.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-3",
+      "fingerprint": "5971a93cd6fe0c3767e5ef00e1765ef4450d670609aa05f246de5a2f254200cb"
+    },
+    {
+      "path": "train/matched-32-4.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-4",
+      "fingerprint": "d97847392165321f99fce3227bcbe517e184315d314c4860d065d5bf6c1d9e6f"
+    },
+    {
+      "path": "train/matched-32-5.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-5",
+      "fingerprint": "0fe15aff462a2f6ea5f32e32f6c59db3af3491c9578fa00a635b1b8daa83b6d7"
+    },
+    {
+      "path": "train/matched-32-6.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-6",
+      "fingerprint": "ffef3d9fd4cb8ea89f6b9e560d135e0fa6e87f567e48afd4504e37340b1c0724"
+    },
+    {
+      "path": "train/matched-32-7.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-7",
+      "fingerprint": "6919c0e6cb5c32b929fc958badc2ec2d3fb9cba49400e067101ba3023b8953f0"
+    },
+    {
+      "path": "train/matched-32-8.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-8",
+      "fingerprint": "46596a1fea1c5618b7b627b7e7f1def3766ca62782eb0ddb26712a9dc6abf423"
+    },
+    {
+      "path": "train/matched-32-9.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-9",
+      "fingerprint": "ba7c48f44d8351590013a68f45011f638ae5c46be4b23c18ca9c0c8724c7c71e"
+    },
+    {
+      "path": "train/matched-32-10.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-10",
+      "fingerprint": "4c9543d2fefa88bd6ce3d342438bc3e727de03505e2805be6ae915546bcf69d5"
+    },
+    {
+      "path": "train/matched-32-11.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-11",
+      "fingerprint": "570db496dfc459c24d51bddfd164bb6cdf8fa9a912fe2ff1462a04180455205e"
+    },
+    {
+      "path": "train/matched-32-12.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-12",
+      "fingerprint": "5b7b2c7c63386d1dadcdc47fb1d744e4964a0ef1183c2849363d94d085e66784"
+    },
+    {
+      "path": "train/matched-32-13.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-13",
+      "fingerprint": "c757559b3301b958c3d6a487e32e593dd3d3cfbad1c234ebc0fb8a04d39f97c0"
+    },
+    {
+      "path": "train/matched-32-14.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-14",
+      "fingerprint": "bfb2076f962e5d3712aca279d8172c6300b617f465073b12df28f148f9d984e3"
+    },
+    {
+      "path": "train/matched-32-15.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-15",
+      "fingerprint": "6ab323e5cc0844b51b2bddcf7762d68e391809e23404979953013aaec21d2435"
+    },
+    {
+      "path": "train/matched-32-16.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-16",
+      "fingerprint": "a7688eaa31d4530be47d29369d77a24c4ef1e7800f6ec8c90b3e1dc2c19c2d0b"
+    },
+    {
+      "path": "train/matched-32-17.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-17",
+      "fingerprint": "3c7b631bbbcb95a76ad6372bc03ac28ff668579ec5d9d34f3942944f96523e6d"
+    },
+    {
+      "path": "train/matched-32-18.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-18",
+      "fingerprint": "168142fb88161d6a949db6ea7ed0b7e8e9bfbd689591256e9e844e134d3f97fd"
+    },
+    {
+      "path": "train/matched-32-19.json",
+      "split": "train",
+      "nodes": 32,
+      "parent_id": "matched-32-19",
+      "fingerprint": "1718cbc6138684586a0088dbcf1f89f2d3db0217396afb0be4e23df4b9b9d983"
+    },
+    {
+      "path": "train/matched-64-20.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-20",
+      "fingerprint": "62a7e9a6294b594345a1b292c2d930d08968349940e494d4a75f55046ff78e57"
+    },
+    {
+      "path": "train/matched-64-21.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-21",
+      "fingerprint": "e9e5e32844e144cc30a34f0686ace0ff2bca639740159cd8467b6b424a1fb22b"
+    },
+    {
+      "path": "train/matched-64-22.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-22",
+      "fingerprint": "1e208880855a76ee6cd3e53b54c5afb57a62203739e2f4ae30804944f9b904a4"
+    },
+    {
+      "path": "train/matched-64-23.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-23",
+      "fingerprint": "f62f1a988127c28cfec50a16623c4a94cf4e1c929e5d953b585915f058d0f881"
+    },
+    {
+      "path": "train/matched-64-24.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-24",
+      "fingerprint": "21548839fddab9f6d11d82e7181425e15c8ce8525938aada72ff2de25903369a"
+    },
+    {
+      "path": "train/matched-64-25.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-25",
+      "fingerprint": "91e483dff05d63a8a4c717d7cecbcbe81ec33447689d8debc19b0f78ea0e7b1c"
+    },
+    {
+      "path": "train/matched-64-26.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-26",
+      "fingerprint": "bfb54c9b7ec2a91e178621ab1606baf35e8aff45d73351c6d66bebdadf5189f7"
+    },
+    {
+      "path": "train/matched-64-27.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-27",
+      "fingerprint": "521fffc508af6d9c1ac291f8b8178c016de0a2c4cc2f9643d6b5b223291a9bba"
+    },
+    {
+      "path": "train/matched-64-28.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-28",
+      "fingerprint": "f1ec2ceb282f7868249ed42583ab6370182c88f29a1bca36e98e5f91c5a8d00c"
+    },
+    {
+      "path": "train/matched-64-29.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-29",
+      "fingerprint": "a17876709e5df50779b968324ffdae14234598cde9fb64f74bc53f35cb731ee3"
+    },
+    {
+      "path": "train/matched-64-30.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-30",
+      "fingerprint": "1b17a33e3d693710abc4dcaed0e450bfa117fb681197df191fd709378ab0ffce"
+    },
+    {
+      "path": "train/matched-64-31.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-31",
+      "fingerprint": "d15e9657f5d403f2c44372f7f1adf44e163fecf9417b13011680d48db7f42499"
+    },
+    {
+      "path": "train/matched-64-32.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-32",
+      "fingerprint": "6332ba16419e683ffdede57d5bcd0685558f7690731a12ef7483f5ce39b91cea"
+    },
+    {
+      "path": "train/matched-64-33.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-33",
+      "fingerprint": "4805a3764f83e7f665907f6401a3bd235849b0fecd59c99c3fd7975de57734c0"
+    },
+    {
+      "path": "train/matched-64-34.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-34",
+      "fingerprint": "37a58c41cbe78ab87fc0366a5cc8c796e180f8671174f342499b6350c7b08499"
+    },
+    {
+      "path": "train/matched-64-35.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-35",
+      "fingerprint": "cc69c1fe44eb7389bc920a3f31c764ecda5cc945d7487ea4bf9f2e237dc957c3"
+    },
+    {
+      "path": "train/matched-64-36.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-36",
+      "fingerprint": "ceaac10577a0672fe98f92a20784787211fe552989bb2ded970af7a409f1baec"
+    },
+    {
+      "path": "train/matched-64-37.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-37",
+      "fingerprint": "afa6e92782d30100ceaf433f1604c97ddd10d89c8d5310ddb6dd54721063de3a"
+    },
+    {
+      "path": "train/matched-64-38.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-38",
+      "fingerprint": "c050bdb11cb4d0f478e733113e89f104add155f95f7347fdee2384436d207a76"
+    },
+    {
+      "path": "train/matched-64-39.json",
+      "split": "train",
+      "nodes": 64,
+      "parent_id": "matched-64-39",
+      "fingerprint": "e3dd94ce308fc48d4df9ab82e47f6aa2978fbd523c80b06ca4796b52c65bf671"
+    },
+    {
+      "path": "train/matched-128-40.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-40",
+      "fingerprint": "9f6b584b3fb8f38eb0814da992c43855b36531e59928cbda5b76e10c11c03b18"
+    },
+    {
+      "path": "train/matched-128-41.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-41",
+      "fingerprint": "643589057f630644f67d7ec6a49e244c137f8c1e421b69ce55a81bb107368994"
+    },
+    {
+      "path": "train/matched-128-42.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-42",
+      "fingerprint": "5b96e8394ff08c67c5dba8983fdd21a31e55fc7201798dee1de97ad48d1f5963"
+    },
+    {
+      "path": "train/matched-128-43.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-43",
+      "fingerprint": "0c5ee07ead9dc04be49a8fb2908ac1afd2bde0d4314acaa00cf9fedf56424544"
+    },
+    {
+      "path": "train/matched-128-44.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-44",
+      "fingerprint": "37df8bac958c2f5dedf660ef4509cef4a1dde3d96cbc72ffac067386a1870c9a"
+    },
+    {
+      "path": "train/matched-128-45.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-45",
+      "fingerprint": "e9cc10c8ad24b0a2db196d0b756d88ebe65e0d51c5594f3605a45b7620d65003"
+    },
+    {
+      "path": "train/matched-128-46.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-46",
+      "fingerprint": "953a661784cb57d98a412e259e908d3b4e3f26d975f965f27fe73993a0feaed4"
+    },
+    {
+      "path": "train/matched-128-47.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-47",
+      "fingerprint": "06b25923da589e749b6d6c18c1c74d29119718dd0bc15fcad772e0a0c27364a1"
+    },
+    {
+      "path": "train/matched-128-48.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-48",
+      "fingerprint": "acc536d8b972e2bea219dec8294c308b6af4b8562cc3b98a83f06cafac2acef7"
+    },
+    {
+      "path": "train/matched-128-49.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-49",
+      "fingerprint": "6d366751395d0e1915b0c5605949914a5640cc67c320decc010f9cff8ba710b5"
+    },
+    {
+      "path": "train/matched-128-50.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-50",
+      "fingerprint": "4e655f05ed63bc51959bcb3512356cd47531402c16953b0961773c0a99a513ae"
+    },
+    {
+      "path": "train/matched-128-51.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-51",
+      "fingerprint": "05637864615fc610720ec67562b6f256ca6b5d6dd33513a1d1162b459f551b1d"
+    },
+    {
+      "path": "train/matched-128-52.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-52",
+      "fingerprint": "10b99819058ec2c0bc06a4c56fb76784f7fe6a381e9ea26a1ee07d94bcd67e40"
+    },
+    {
+      "path": "train/matched-128-53.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-53",
+      "fingerprint": "a54ba5f7519453e831d1a3dfd37d969d79b57bb115a39fd62219db9ad75473be"
+    },
+    {
+      "path": "train/matched-128-54.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-54",
+      "fingerprint": "5dc0532d4ec4df145736caecf8eed2df0424515335865338daf6b9264c773c5c"
+    },
+    {
+      "path": "train/matched-128-55.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-55",
+      "fingerprint": "bea2fbc4268ea2e35fb6cd3b392184d6d53a8cf0aa7f59cb1f07bdddedd42652"
+    },
+    {
+      "path": "train/matched-128-56.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-56",
+      "fingerprint": "e630ce615b7c834b880766493df829fe471f8092a85db39b904b9c3a2fad0445"
+    },
+    {
+      "path": "train/matched-128-57.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-57",
+      "fingerprint": "36b3dd9147f1d0aa5b3cd558d6888fc4f1590dff3b4b028f30f9263fccb50ac0"
+    },
+    {
+      "path": "train/matched-128-58.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-58",
+      "fingerprint": "2946fa3954553571aac3e2ec70def95884ee1cae6c0a090e6ce686980e7b5561"
+    },
+    {
+      "path": "train/matched-128-59.json",
+      "split": "train",
+      "nodes": 128,
+      "parent_id": "matched-128-59",
+      "fingerprint": "0005cbe4b70da153872ab1ce8c623e40329d3f2ae151ab432dbb01c373d3c19c"
+    },
+    {
+      "path": "val/matched-32-60.json",
+      "split": "val",
+      "nodes": 32,
+      "parent_id": "matched-32-60",
+      "fingerprint": "3d871c414377723aa29b97de69f45b4bb4fffe1802df1886591a7a0229e0003d"
+    },
+    {
+      "path": "val/matched-32-61.json",
+      "split": "val",
+      "nodes": 32,
+      "parent_id": "matched-32-61",
+      "fingerprint": "446f6fbb71713f25e8d05d979028395060a37a0e7a749c0d73af0ddbfe0efa35"
+    },
+    {
+      "path": "val/matched-32-62.json",
+      "split": "val",
+      "nodes": 32,
+      "parent_id": "matched-32-62",
+      "fingerprint": "caa986f3f4d3a7e87f9bef603b0972361726e2416bcaff84cd2c6b3e517c711d"
+    },
+    {
+      "path": "val/matched-64-63.json",
+      "split": "val",
+      "nodes": 64,
+      "parent_id": "matched-64-63",
+      "fingerprint": "b23f7c185eb3740b6a2002863c82415f5b28dede42af70e214ce5293cb519098"
+    },
+    {
+      "path": "val/matched-64-64.json",
+      "split": "val",
+      "nodes": 64,
+      "parent_id": "matched-64-64",
+      "fingerprint": "19312cd83b2383db8ca2f7768d38730a8c51d7de6d06cab1bf104d6af9ef9a91"
+    },
+    {
+      "path": "val/matched-64-65.json",
+      "split": "val",
+      "nodes": 64,
+      "parent_id": "matched-64-65",
+      "fingerprint": "98b5947d67f03503e124813a247238ab040d061f7a274845fdcca76f9ac41615"
+    },
+    {
+      "path": "val/matched-128-66.json",
+      "split": "val",
+      "nodes": 128,
+      "parent_id": "matched-128-66",
+      "fingerprint": "1606bfdc141edb34c83a849be01e181034ab38ca9bb1f5466d2d789d6a29b607"
+    },
+    {
+      "path": "val/matched-128-67.json",
+      "split": "val",
+      "nodes": 128,
+      "parent_id": "matched-128-67",
+      "fingerprint": "a8fd2a2334255a40269bad7d19566054d3644eb2bfeb859437340cd6f4cd7186"
+    },
+    {
+      "path": "val/matched-128-68.json",
+      "split": "val",
+      "nodes": 128,
+      "parent_id": "matched-128-68",
+      "fingerprint": "5959fa0babef9adcf901e6df7b558337f1afd5dbde06d3fe988b0780d0884c58"
+    },
+    {
+      "path": "test/matched-32-69.json",
+      "split": "test",
+      "nodes": 32,
+      "parent_id": "matched-32-69",
+      "fingerprint": "895c503c86d296bf305c991f7be7298304a2f9acf3dc3f1945a573a7d4880133"
+    },
+    {
+      "path": "test/matched-32-70.json",
+      "split": "test",
+      "nodes": 32,
+      "parent_id": "matched-32-70",
+      "fingerprint": "5d66a748ba774ffec752332f15e3ddaff52636e1d26923deb02258c839c4d095"
+    },
+    {
+      "path": "test/matched-32-71.json",
+      "split": "test",
+      "nodes": 32,
+      "parent_id": "matched-32-71",
+      "fingerprint": "23a9fe47344083c34d702ec3b2d668f4c93e21d79fb9de2bb7114fb022ddfc8b"
+    },
+    {
+      "path": "test/matched-64-72.json",
+      "split": "test",
+      "nodes": 64,
+      "parent_id": "matched-64-72",
+      "fingerprint": "5d428328cf88eed34a21d2953c247e7224c4e710ef840558350b65be35be4cc2"
+    },
+    {
+      "path": "test/matched-64-73.json",
+      "split": "test",
+      "nodes": 64,
+      "parent_id": "matched-64-73",
+      "fingerprint": "eb733d3f7123d157641d2833a189e9950ab95ca53e9a7902c35f06af0477be5a"
+    },
+    {
+      "path": "test/matched-64-74.json",
+      "split": "test",
+      "nodes": 64,
+      "parent_id": "matched-64-74",
+      "fingerprint": "7dc92fff677436f83dc3b418437b33c04144b10f5b854295457697fc3727d195"
+    },
+    {
+      "path": "test/matched-128-75.json",
+      "split": "test",
+      "nodes": 128,
+      "parent_id": "matched-128-75",
+      "fingerprint": "13f40a27751f9bbe89b711e3e9ef5a79f368a019c6ec0ca6075fbcc797972a9e"
+    },
+    {
+      "path": "test/matched-128-76.json",
+      "split": "test",
+      "nodes": 128,
+      "parent_id": "matched-128-76",
+      "fingerprint": "6380f8c02f8559bf3360f21036862bc86dcdba10dcb0c78be4d53c0e1eee7d5c"
+    },
+    {
+      "path": "test/matched-128-77.json",
+      "split": "test",
+      "nodes": 128,
+      "parent_id": "matched-128-77",
+      "fingerprint": "ce862701aba6dcba9a7ceffc5e7b73c598d2eadeb3c4bed0b7359e4cd9d1c5ca"
+    }
+  ]
+}

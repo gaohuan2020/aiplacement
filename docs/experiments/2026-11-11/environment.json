@@ -1,0 +1,21 @@
+{
+  "python": "3.12.3",
+  "architecture": "aarch64",
+  "uv": "uv",
+  "torch": "2.9.1+cu130",
+  "cuda_version": "13.0",
+  "cuda_available": true,
+  "external_tools": {
+    "hmetis": null,
+    "shmetis": null,
+    "plc_wrapper_main": null,
+    "docker": "/usr/bin/docker"
+  },
+  "device": "NVIDIA GB10",
+  "capability": [
+    12,
+    1
+  ],
+  "cuda_matmul": 4096.0,
+  "cuda_backward": true
+}

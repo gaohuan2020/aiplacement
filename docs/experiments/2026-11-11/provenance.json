@@ -1,0 +1,45 @@
+{
+  "snapshot_date": "2026-11-11",
+  "note": "Existing local runs; repository-absolute paths normalized to relative paths; checkpoints and generated datasets are not included.",
+  "sources": {
+    "training-comparison.json": {
+      "source": "results/training-comparison-0-3000-6000/summary.json",
+      "source_sha256": "0a66206808be8a5a9b6aff1c228eb733f9e3b0bb5f4a0a307ae51299755cdc06",
+      "snapshot_sha256": "0a66206808be8a5a9b6aff1c228eb733f9e3b0bb5f4a0a307ae51299755cdc06"
+    },
+    "training-comparison-runs.json": {
+      "source": "results/training-comparison-0-3000-6000/runs.json",
+      "source_sha256": "9dfaa45e34d509bc88fb00958305a4c598c27195b3b5090234d1f2234c0e854f",
+      "snapshot_sha256": "9dfaa45e34d509bc88fb00958305a4c598c27195b3b5090234d1f2234c0e854f"
+    },
+    "dataset-manifest.json": {
+      "source": "data/processed/matched-v2/manifest.json",
+      "source_sha256": "5ee7caf743ebb83e4d46c1467f7aff2980382b3b30b150c98cb140eef2bee2f4",
+      "snapshot_sha256": "5ee7caf743ebb83e4d46c1467f7aff2980382b3b30b150c98cb140eef2bee2f4"
+    },
+    "gpu-training.json": {
+      "source": "results/train-gpu-6000/gpu-training.json",
+      "source_sha256": "e83f21e5da84b622aa0ef10f2b907b007322ec20b2fa5e0ac718125647b4b6e1",
+      "snapshot_sha256": "e83f21e5da84b622aa0ef10f2b907b007322ec20b2fa5e0ac718125647b4b6e1"
+    },
+    "environment.json": {
+      "source": "results/environment.json",
+      "source_sha256": "6f360caa1ee61f3a282ccd8f9dc49b2f53b34ad36ddf10a4834b75f0f9c4e062",
+      "snapshot_sha256": "8785c568374f741f45c774d1c9e11c3b381f3a250a7fba9377c926d23ca70e38"
+    },
+    "ct-toy-pipeline.json": {
+      "source": "results/ct-pipeline-toy-v2/summary.json",
+      "source_sha256": "11d4bddd66152512ffcb1417a491afa9ba54c95c35d692713f7fc9d06c278b98",
+      "snapshot_sha256": "b95c811d5290ec661423f3300131a5aaa0dd30ab5a2bb5b681e19cf1625ef0cf"
+    },
+    "ct-ariane-pipeline.json": {
+      "source": "results/ct-pipeline-ariane128-v2/summary.json",
+      "source_sha256": "6ac2a8e468efcb77031e23658def055a6ea45e71475eecf4aa8ee15211b0e2b5",
+      "snapshot_sha256": "c61bcea0128a6a9df1ce219ba4f249a2b2fbf2ca507b8486cdbfed2283f9660a"
+    },
+    "training-comparison.png": {
+      "source": "results/training-comparison-0-3000-6000/comparison.png",
+      "snapshot_sha256": "95f04a1d336f9fdf9666ec98a7de3daaf9a6d693b89a83c60287fd51e4ac5c14"
+    }
+  }
+}

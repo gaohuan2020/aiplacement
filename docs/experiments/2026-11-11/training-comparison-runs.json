@@ -1,0 +1,3655 @@
+[
+  {
+    "stage": "untrained",
+    "graph": "matched-32-69",
+    "nodes": 32,
+    "seed": 0,
+    "reference_hpwl": 1077.8135626214917,
+    "raw": {
+      "hpwl": 1534.441646239744,
+      "legality": 0.7484060599902221,
+      "overlap_pairs": 44,
+      "overlap_area_pairwise": 0.1482786747349635,
+      "out_of_bounds": 7,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 4525.56360960323,
+      "rudy_proxy_mean": 1868.4367775519584
+    },
+    "final": {
+      "hpwl": 1593.399513373818,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.86894119487219e-18,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 4026.556263661347,
+      "rudy_proxy_mean": 1916.3289040824984
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.4783628343832511,
+    "sampling_seconds": 0.5396739309999248,
+    "legalization_seconds": 0.002511350001441315
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-32-69",
+    "nodes": 32,
+    "seed": 1,
+    "reference_hpwl": 1077.8135626214917,
+    "raw": {
+      "hpwl": 1552.5741117915447,
+      "legality": 0.7574820199544668,
+      "overlap_pairs": 38,
+      "overlap_area_pairwise": 0.13063050857924405,
+      "out_of_bounds": 7,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 4548.190189140216,
+      "rudy_proxy_mean": 1847.0032223021208
+    },
+    "final": {
+      "hpwl": 1690.0754206017407,
+      "legality": 0.9424882206905955,
+      "overlap_pairs": 5,
+      "overlap_area_pairwise": 0.026920307301941303,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 3910.954217159549,
+      "rudy_proxy_mean": 2026.618879520611
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        17,
+        0
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.5680591516134634,
+    "sampling_seconds": 0.5343282270005147,
+    "legalization_seconds": 0.00270616899979359
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-32-69",
+    "nodes": 32,
+    "seed": 2,
+    "reference_hpwl": 1077.8135626214917,
+    "raw": {
+      "hpwl": 1500.9101544802218,
+      "legality": 0.7567634469583489,
+      "overlap_pairs": 42,
+      "overlap_area_pairwise": 0.1271464649364502,
+      "out_of_bounds": 9,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 5539.525093374783,
+      "rudy_proxy_mean": 1816.2623487980295
+    },
+    "final": {
+      "hpwl": 1594.9416021623306,
+      "legality": 0.9999999999999999,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.554610840002364e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 4415.5096789747595,
+      "rudy_proxy_mean": 1909.4117597234783
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.479793590909233,
+    "sampling_seconds": 0.5355925730000308,
+    "legalization_seconds": 0.0028229700001247693
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-32-70",
+    "nodes": 32,
+    "seed": 0,
+    "reference_hpwl": 725.1944706371015,
+    "raw": {
+      "hpwl": 635.0572709161208,
+      "legality": 0.8533173144381351,
+      "overlap_pairs": 41,
+      "overlap_area_pairwise": 0.07299536616429682,
+      "out_of_bounds": 8,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 2192.170348318287,
+      "rudy_proxy_mean": 799.1998945606096
+    },
+    "final": {
+      "hpwl": 768.9425117670008,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 7.322530290632327e-18,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 2129.821695105965,
+      "rudy_proxy_mean": 918.8260140147402
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0603259441449762,
+    "sampling_seconds": 0.5162364880015957,
+    "legalization_seconds": 0.0037622639993060147
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-32-70",
+    "nodes": 32,
+    "seed": 1,
+    "reference_hpwl": 725.1944706371015,
+    "raw": {
+      "hpwl": 619.5506102197932,
+      "legality": 0.8193299293916141,
+      "overlap_pairs": 35,
+      "overlap_area_pairwise": 0.09464407386821928,
+      "out_of_bounds": 7,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 2307.793955769419,
+      "rudy_proxy_mean": 783.7098489467669
+    },
+    "final": {
+      "hpwl": 771.697658917399,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.0557670259504199e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 1950.343560800995,
+      "rudy_proxy_mean": 946.0877997980235
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0641251280355783,
+    "sampling_seconds": 0.5214719159994274,
+    "legalization_seconds": 0.00395522699909634
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-32-70",
+    "nodes": 32,
+    "seed": 2,
+    "reference_hpwl": 725.1944706371015,
+    "raw": {
+      "hpwl": 614.5536067090889,
+      "legality": 0.7971953342442587,
+      "overlap_pairs": 31,
+      "overlap_area_pairwise": 0.10271438994588417,
+      "out_of_bounds": 8,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 2355.1345533094996,
+      "rudy_proxy_mean": 762.2116790571647
+    },
+    "final": {
+      "hpwl": 756.959581650934,
+      "legality": 0.9999999999999998,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 5.340253143644963e-18,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 1844.6740506339918,
+      "rudy_proxy_mean": 904.717570026277
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0438021969278475,
+    "sampling_seconds": 0.5481707899998582,
+    "legalization_seconds": 0.003953770999942208
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-32-71",
+    "nodes": 32,
+    "seed": 0,
+    "reference_hpwl": 2368.997267476424,
+    "raw": {
+      "hpwl": 2577.0961688606203,
+      "legality": 0.7660921743233832,
+      "overlap_pairs": 38,
+      "overlap_area_pairwise": 0.10806051547813869,
+      "out_of_bounds": 8,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 8661.82931992216,
+      "rudy_proxy_mean": 3201.110269263455
+    },
+    "final": {
+      "hpwl": 2741.37507164098,
+      "legality": 0.9999999999999994,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 2.2568017104929888e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 6420.914697292575,
+      "rudy_proxy_mean": 3289.4188702108163
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.157187941614315,
+    "sampling_seconds": 0.5515218660002574,
+    "legalization_seconds": 0.0033276009999099188
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-32-71",
+    "nodes": 32,
+    "seed": 1,
+    "reference_hpwl": 2368.997267476424,
+    "raw": {
+      "hpwl": 2497.99586043002,
+      "legality": 0.8127669207170415,
+      "overlap_pairs": 35,
+      "overlap_area_pairwise": 0.08885737434264557,
+      "out_of_bounds": 6,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 9715.050087193016,
+      "rudy_proxy_mean": 3196.151501103195
+    },
+    "final": {
+      "hpwl": 2778.215562279465,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.034812618855251e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 7283.595026927061,
+      "rudy_proxy_mean": 3424.2661957732635
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.1727390320035957,
+    "sampling_seconds": 0.5294490239994047,
+    "legalization_seconds": 0.00326083199979621
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-32-71",
+    "nodes": 32,
+    "seed": 2,
+    "reference_hpwl": 2368.997267476424,
+    "raw": {
+      "hpwl": 2416.786002446054,
+      "legality": 0.7877104161085942,
+      "overlap_pairs": 39,
+      "overlap_area_pairwise": 0.10424552446985999,
+      "out_of_bounds": 6,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 9393.572291474336,
+      "rudy_proxy_mean": 2970.18846589058
+    },
+    "final": {
+      "hpwl": 2612.7942720714655,
+      "legality": 0.9999999999999998,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 2.4215188401757494e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 7780.531117542158,
+      "rudy_proxy_mean": 3245.7455203071704
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.1029114756450296,
+    "sampling_seconds": 0.5429770050013758,
+    "legalization_seconds": 0.002787432998957229
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-64-72",
+    "nodes": 64,
+    "seed": 0,
+    "reference_hpwl": 1088.6130651314713,
+    "raw": {
+      "hpwl": 1083.1360973163737,
+      "legality": 0.6897667616062259,
+      "overlap_pairs": 104,
+      "overlap_area_pairwise": 0.2267848163761606,
+      "out_of_bounds": 17,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 4719.889456367751,
+      "rudy_proxy_mean": 1392.4362309667442
+    },
+    "final": {
+      "hpwl": 1395.1112738332442,
+      "legality": 0.9784126709455634,
+      "overlap_pairs": 7,
+      "overlap_area_pairwise": 0.020532810998430812,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 3468.4475868765576,
+      "rudy_proxy_mean": 1703.5650963580088
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        31,
+        36,
+        35
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.2815492653165588,
+    "sampling_seconds": 0.46055288500065217,
+    "legalization_seconds": 0.019169371998941642
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-64-72",
+    "nodes": 64,
+    "seed": 1,
+    "reference_hpwl": 1088.6130651314713,
+    "raw": {
+      "hpwl": 1114.7053330408805,
+      "legality": 0.6853174342882195,
+      "overlap_pairs": 102,
+      "overlap_area_pairwise": 0.23067250114795754,
+      "out_of_bounds": 15,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 4687.061930264428,
+      "rudy_proxy_mean": 1403.168511665064
+    },
+    "final": {
+      "hpwl": 1425.6142861611252,
+      "legality": 0.9497280659531024,
+      "overlap_pairs": 16,
+      "overlap_area_pairwise": 0.042869458226346774,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 3336.202672053914,
+      "rudy_proxy_mean": 1734.2703684797898
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        49,
+        31,
+        18,
+        36,
+        35
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.3095693335160867,
+    "sampling_seconds": 0.4725336450010218,
+    "legalization_seconds": 0.01639537800110702
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-64-72",
+    "nodes": 64,
+    "seed": 2,
+    "reference_hpwl": 1088.6130651314713,
+    "raw": {
+      "hpwl": 1152.9272367382227,
+      "legality": 0.6715137089658209,
+      "overlap_pairs": 104,
+      "overlap_area_pairwise": 0.2181274867408981,
+      "out_of_bounds": 17,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 4380.719756900266,
+      "rudy_proxy_mean": 1455.2120259138273
+    },
+    "final": {
+      "hpwl": 1400.610480833523,
+      "legality": 0.9658434158535354,
+      "overlap_pairs": 14,
+      "overlap_area_pairwise": 0.02715042984750191,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 3096.040876646405,
+      "rudy_proxy_mean": 1732.3694554665317
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        38,
+        49,
+        18,
+        36,
+        35
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.2866008370608448,
+    "sampling_seconds": 0.4581180530003621,
+    "legalization_seconds": 0.017251454999495763
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-64-73",
+    "nodes": 64,
+    "seed": 0,
+    "reference_hpwl": 1283.2889787253564,
+    "raw": {
+      "hpwl": 1133.1604780291177,
+      "legality": 0.7023574888088819,
+      "overlap_pairs": 100,
+      "overlap_area_pairwise": 0.18171679865393572,
+      "out_of_bounds": 14,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 4425.549498995885,
+      "rudy_proxy_mean": 1421.5057205455983
+    },
+    "final": {
+      "hpwl": 1391.581974164419,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 4.073227586072814e-18,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 3461.530456133535,
+      "rudy_proxy_mean": 1693.4496508524803
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0843870688787698,
+    "sampling_seconds": 0.5224560990009195,
+    "legalization_seconds": 0.016808600001240848
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-64-73",
+    "nodes": 64,
+    "seed": 1,
+    "reference_hpwl": 1283.2889787253564,
+    "raw": {
+      "hpwl": 1180.484738582278,
+      "legality": 0.726405963841698,
+      "overlap_pairs": 92,
+      "overlap_area_pairwise": 0.1507769616239343,
+      "out_of_bounds": 14,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 4875.534289263409,
+      "rudy_proxy_mean": 1470.6242276809728
+    },
+    "final": {
+      "hpwl": 1454.213785308673,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 4.709820753242036e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 3732.2613332239525,
+      "rudy_proxy_mean": 1759.8144822419042
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.133192764386623,
+    "sampling_seconds": 0.6898071359992173,
+    "legalization_seconds": 0.021410651999758556
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-64-73",
+    "nodes": 64,
+    "seed": 2,
+    "reference_hpwl": 1283.2889787253564,
+    "raw": {
+      "hpwl": 1158.4850148504136,
+      "legality": 0.7378383382841944,
+      "overlap_pairs": 88,
+      "overlap_area_pairwise": 0.14441465804634285,
+      "out_of_bounds": 13,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 4458.054448243946,
+      "rudy_proxy_mean": 1445.3799051395201
+    },
+    "final": {
+      "hpwl": 1435.8791078806896,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 3.8778792008185945e-18,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 3197.2201509809847,
+      "rudy_proxy_mean": 1741.51860045263
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.1189055089578461,
+    "sampling_seconds": 0.7146941789997072,
+    "legalization_seconds": 0.018453536000379245
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-64-74",
+    "nodes": 64,
+    "seed": 0,
+    "reference_hpwl": 1302.5124708959786,
+    "raw": {
+      "hpwl": 2406.2838545206023,
+      "legality": 0.6453981337000686,
+      "overlap_pairs": 118,
+      "overlap_area_pairwise": 0.258650844735846,
+      "out_of_bounds": 20,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 8980.040906894901,
+      "rudy_proxy_mean": 3044.5094157368885
+    },
+    "final": {
+      "hpwl": 2961.3160400755464,
+      "legality": 0.9496347144831049,
+      "overlap_pairs": 13,
+      "overlap_area_pairwise": 0.03354320814025746,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 7040.781722491363,
+      "rudy_proxy_mean": 3548.0200939470596
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        40,
+        36,
+        23,
+        10,
+        52
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 2.2735414103471134,
+    "sampling_seconds": 0.7143495999989682,
+    "legalization_seconds": 0.01470488900122291
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-64-74",
+    "nodes": 64,
+    "seed": 1,
+    "reference_hpwl": 1302.5124708959786,
+    "raw": {
+      "hpwl": 2245.1551313917444,
+      "legality": 0.6326733353494546,
+      "overlap_pairs": 133,
+      "overlap_area_pairwise": 0.2636561632982898,
+      "out_of_bounds": 20,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 10119.699186636903,
+      "rudy_proxy_mean": 2936.927986968224
+    },
+    "final": {
+      "hpwl": 2751.2739351128457,
+      "legality": 0.9570451716365397,
+      "overlap_pairs": 11,
+      "overlap_area_pairwise": 0.03412931485591756,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 6898.787555203695,
+      "rudy_proxy_mean": 3333.9405237788787
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        26,
+        40,
+        36,
+        23
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 2.1122822211600676,
+    "sampling_seconds": 0.7340430420008488,
+    "legalization_seconds": 0.014164176000122097
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-64-74",
+    "nodes": 64,
+    "seed": 2,
+    "reference_hpwl": 1302.5124708959786,
+    "raw": {
+      "hpwl": 2410.740963997408,
+      "legality": 0.6434397444915798,
+      "overlap_pairs": 121,
+      "overlap_area_pairwise": 0.26894981668182677,
+      "out_of_bounds": 13,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 9032.503513818237,
+      "rudy_proxy_mean": 2981.1855287321496
+    },
+    "final": {
+      "hpwl": 2915.807440299215,
+      "legality": 0.9668387476380417,
+      "overlap_pairs": 6,
+      "overlap_area_pairwise": 0.02024588107950201,
+      "out_of_bounds": 2,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 7053.161957179167,
+      "rudy_proxy_mean": 3547.7651336664394
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        40,
+        36,
+        23
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 2.2386023208618306,
+    "sampling_seconds": 0.7180990030010435,
+    "legalization_seconds": 0.01533928100070625
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-128-75",
+    "nodes": 128,
+    "seed": 0,
+    "reference_hpwl": 7612.429370829951,
+    "raw": {
+      "hpwl": 6701.769616857609,
+      "legality": 0.655103495691774,
+      "overlap_pairs": 266,
+      "overlap_area_pairwise": 0.2231967540456317,
+      "out_of_bounds": 24,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 37646.892438814626,
+      "rudy_proxy_mean": 9019.981252463147
+    },
+    "final": {
+      "hpwl": 8396.90101536584,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.771878960106908e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 24638.718694330695,
+      "rudy_proxy_mean": 10642.80080817786
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.103051418452814,
+    "sampling_seconds": 0.8400767610000912,
+    "legalization_seconds": 0.16067761599879304
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-128-75",
+    "nodes": 128,
+    "seed": 1,
+    "reference_hpwl": 7612.429370829951,
+    "raw": {
+      "hpwl": 6661.482275848583,
+      "legality": 0.6236877330163291,
+      "overlap_pairs": 295,
+      "overlap_area_pairwise": 0.24013617397908676,
+      "out_of_bounds": 20,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 41600.29191978566,
+      "rudy_proxy_mean": 8870.276630218003
+    },
+    "final": {
+      "hpwl": 8512.375644043927,
+      "legality": 0.9999999999999997,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 2.8684382433417e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 25589.607337934016,
+      "rudy_proxy_mean": 11041.775198841575
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.1182206401365742,
+    "sampling_seconds": 0.7447405600014463,
+    "legalization_seconds": 0.15095289499913633
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-128-75",
+    "nodes": 128,
+    "seed": 2,
+    "reference_hpwl": 7612.429370829951,
+    "raw": {
+      "hpwl": 6459.2789198251185,
+      "legality": 0.6208169725946311,
+      "overlap_pairs": 281,
+      "overlap_area_pairwise": 0.23955945287746,
+      "out_of_bounds": 23,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 40635.3331385516,
+      "rudy_proxy_mean": 8630.123751826157
+    },
+    "final": {
+      "hpwl": 8707.957529050478,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.6346333959243914e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 24949.257260374114,
+      "rudy_proxy_mean": 11050.995566783437
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.1439130801552628,
+    "sampling_seconds": 0.7683798479993129,
+    "legalization_seconds": 0.14743549500053632
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-128-76",
+    "nodes": 128,
+    "seed": 0,
+    "reference_hpwl": 2066.60550418192,
+    "raw": {
+      "hpwl": 6182.3866098943845,
+      "legality": 0.5726775681897077,
+      "overlap_pairs": 325,
+      "overlap_area_pairwise": 0.36879463060725726,
+      "out_of_bounds": 28,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 30899.299647621436,
+      "rudy_proxy_mean": 7850.630361450527
+    },
+    "final": {
+      "hpwl": 8027.5375671193015,
+      "legality": 0.9999999999999997,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 2.205403198588017e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 19704.452495800506,
+      "rudy_proxy_mean": 10128.933591003717
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 3.884407329253223,
+    "sampling_seconds": 0.7112054130011529,
+    "legalization_seconds": 0.11627684599989152
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-128-76",
+    "nodes": 128,
+    "seed": 1,
+    "reference_hpwl": 2066.60550418192,
+    "raw": {
+      "hpwl": 6189.018611180797,
+      "legality": 0.5830404149598658,
+      "overlap_pairs": 319,
+      "overlap_area_pairwise": 0.348972118479489,
+      "out_of_bounds": 28,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 28934.72983715224,
+      "rudy_proxy_mean": 7892.817400118633
+    },
+    "final": {
+      "hpwl": 7762.595503716199,
+      "legality": 0.9999999999999996,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.8508392615597588e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 18272.57273390654,
+      "rudy_proxy_mean": 9760.728219026114
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 3.7562057625454144,
+    "sampling_seconds": 0.7395792339993932,
+    "legalization_seconds": 0.12035880600160453
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-128-76",
+    "nodes": 128,
+    "seed": 2,
+    "reference_hpwl": 2066.60550418192,
+    "raw": {
+      "hpwl": 6331.923630661408,
+      "legality": 0.5721450084000149,
+      "overlap_pairs": 323,
+      "overlap_area_pairwise": 0.3731996295128783,
+      "out_of_bounds": 29,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 30193.562035063827,
+      "rudy_proxy_mean": 8349.583211564148
+    },
+    "final": {
+      "hpwl": 8189.434183279694,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.1756452068013433e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 18373.326147795644,
+      "rudy_proxy_mean": 10336.606380298937
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 3.962746720023635,
+    "sampling_seconds": 0.7319198740005959,
+    "legalization_seconds": 0.1433670730002632
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-128-77",
+    "nodes": 128,
+    "seed": 0,
+    "reference_hpwl": 6696.015397629562,
+    "raw": {
+      "hpwl": 5811.797364826922,
+      "legality": 0.6148430520013819,
+      "overlap_pairs": 286,
+      "overlap_area_pairwise": 0.312769076206373,
+      "out_of_bounds": 23,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 25053.999731862197,
+      "rudy_proxy_mean": 7542.97236666985
+    },
+    "final": {
+      "hpwl": 7734.299857443297,
+      "legality": 0.9947330782815406,
+      "overlap_pairs": 3,
+      "overlap_area_pairwise": 0.004138640128684373,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 17778.678997431693,
+      "rudy_proxy_mean": 9614.93149060043
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        42
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.1550600466332999,
+    "sampling_seconds": 0.7429505290001543,
+    "legalization_seconds": 0.13354502400034107
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-128-77",
+    "nodes": 128,
+    "seed": 1,
+    "reference_hpwl": 6696.015397629562,
+    "raw": {
+      "hpwl": 5912.134217430405,
+      "legality": 0.6221435545800572,
+      "overlap_pairs": 276,
+      "overlap_area_pairwise": 0.29899147607488974,
+      "out_of_bounds": 22,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 26500.1229039976,
+      "rudy_proxy_mean": 7528.271911882282
+    },
+    "final": {
+      "hpwl": 7929.576097501861,
+      "legality": 0.9858210052018147,
+      "overlap_pairs": 12,
+      "overlap_area_pairwise": 0.009746272555559848,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 17523.875205315813,
+      "rudy_proxy_mean": 9822.791044247315
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        35,
+        26,
+        96,
+        42
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.1842230978604065,
+    "sampling_seconds": 0.7145365630003653,
+    "legalization_seconds": 0.15358172900050704
+  },
+  {
+    "stage": "untrained",
+    "graph": "matched-128-77",
+    "nodes": 128,
+    "seed": 2,
+    "reference_hpwl": 6696.015397629562,
+    "raw": {
+      "hpwl": 5746.289665419579,
+      "legality": 0.6114126489147789,
+      "overlap_pairs": 291,
+      "overlap_area_pairwise": 0.32651232227982097,
+      "out_of_bounds": 22,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 27810.645239055426,
+      "rudy_proxy_mean": 7506.969325338305
+    },
+    "final": {
+      "hpwl": 7922.893470182694,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 6.199643416316999e-18,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 17889.969534598767,
+      "rudy_proxy_mean": 9756.23554347097
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.1832250972701548,
+    "sampling_seconds": 0.7144003030007298,
+    "legalization_seconds": 0.1359816320000391
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-32-69",
+    "nodes": 32,
+    "seed": 0,
+    "reference_hpwl": 1077.8135626214917,
+    "raw": {
+      "hpwl": 1048.1629403678655,
+      "legality": 0.9687525943629349,
+      "overlap_pairs": 26,
+      "overlap_area_pairwise": 0.01584274816227963,
+      "out_of_bounds": 5,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 3454.8767191368374,
+      "rudy_proxy_mean": 1387.4935893220124
+    },
+    "final": {
+      "hpwl": 1259.4406978722557,
+      "legality": 0.9766878402174409,
+      "overlap_pairs": 3,
+      "overlap_area_pairwise": 0.01688060794373094,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 4016.8824126183376,
+      "rudy_proxy_mean": 1587.711567234519
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        11
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.1685144273087498,
+    "sampling_seconds": 0.5291549899993697,
+    "legalization_seconds": 0.0036138440009381156
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-32-69",
+    "nodes": 32,
+    "seed": 1,
+    "reference_hpwl": 1077.8135626214917,
+    "raw": {
+      "hpwl": 1119.1298026192244,
+      "legality": 0.9359202011347021,
+      "overlap_pairs": 24,
+      "overlap_area_pairwise": 0.02720993983031187,
+      "out_of_bounds": 6,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 2945.7455346950555,
+      "rudy_proxy_mean": 1458.1114858870578
+    },
+    "final": {
+      "hpwl": 1312.6667162789047,
+      "legality": 0.9658908398401703,
+      "overlap_pairs": 6,
+      "overlap_area_pairwise": 0.02469884237747802,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 4328.079977656382,
+      "rudy_proxy_mean": 1598.499098547164
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        0,
+        11
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.217897753194157,
+    "sampling_seconds": 0.5310252700001001,
+    "legalization_seconds": 0.003765989999010344
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-32-69",
+    "nodes": 32,
+    "seed": 2,
+    "reference_hpwl": 1077.8135626214917,
+    "raw": {
+      "hpwl": 1100.1631333765358,
+      "legality": 0.9532661432808337,
+      "overlap_pairs": 20,
+      "overlap_area_pairwise": 0.020483936749853705,
+      "out_of_bounds": 6,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 3342.106609544342,
+      "rudy_proxy_mean": 1460.3478699586706
+    },
+    "final": {
+      "hpwl": 1217.064275072794,
+      "legality": 0.953400058933087,
+      "overlap_pairs": 5,
+      "overlap_area_pairwise": 0.025470416738154922,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 3887.853060648384,
+      "rudy_proxy_mean": 1573.710553732386
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        17,
+        0
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.1291974022971214,
+    "sampling_seconds": 0.5333662049997656,
+    "legalization_seconds": 0.0035989959997095866
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-32-70",
+    "nodes": 32,
+    "seed": 0,
+    "reference_hpwl": 725.1944706371015,
+    "raw": {
+      "hpwl": 647.266326139088,
+      "legality": 0.8251150776530396,
+      "overlap_pairs": 38,
+      "overlap_area_pairwise": 0.08901400002857188,
+      "out_of_bounds": 5,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 1804.7291917752057,
+      "rudy_proxy_mean": 808.3286014562901
+    },
+    "final": {
+      "hpwl": 733.6907174241494,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.658938708256701e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 1930.8411556816047,
+      "rudy_proxy_mean": 892.2231462420546
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0117158184887753,
+    "sampling_seconds": 0.6470024720001675,
+    "legalization_seconds": 0.003910632000042824
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-32-70",
+    "nodes": 32,
+    "seed": 1,
+    "reference_hpwl": 725.1944706371015,
+    "raw": {
+      "hpwl": 619.6409606417056,
+      "legality": 0.8945512620192911,
+      "overlap_pairs": 43,
+      "overlap_area_pairwise": 0.04829635104216474,
+      "out_of_bounds": 8,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 2114.833707145455,
+      "rudy_proxy_mean": 793.1333986341792
+    },
+    "final": {
+      "hpwl": 738.7457342885533,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 4.224757912894409e-18,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 1938.6648245515712,
+      "rudy_proxy_mean": 912.242236405236
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0186863857904855,
+    "sampling_seconds": 0.6492837290006719,
+    "legalization_seconds": 0.003166013999361894
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-32-70",
+    "nodes": 32,
+    "seed": 2,
+    "reference_hpwl": 725.1944706371015,
+    "raw": {
+      "hpwl": 616.5621678600726,
+      "legality": 0.7982740426710387,
+      "overlap_pairs": 38,
+      "overlap_area_pairwise": 0.1035297558613252,
+      "out_of_bounds": 6,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 2074.6931172154973,
+      "rudy_proxy_mean": 781.0680695005412
+    },
+    "final": {
+      "hpwl": 752.7899759251909,
+      "legality": 0.9999999999999994,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.722661782502083e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 1799.257458777225,
+      "rudy_proxy_mean": 913.3205825159826
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.03805255887272,
+    "sampling_seconds": 0.6482682749992819,
+    "legalization_seconds": 0.0040128410000761505
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-32-71",
+    "nodes": 32,
+    "seed": 0,
+    "reference_hpwl": 2368.997267476424,
+    "raw": {
+      "hpwl": 2084.958034706558,
+      "legality": 0.8617035034444456,
+      "overlap_pairs": 40,
+      "overlap_area_pairwise": 0.07966820954195915,
+      "out_of_bounds": 3,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 7655.9703935522075,
+      "rudy_proxy_mean": 2684.3120375802114
+    },
+    "final": {
+      "hpwl": 2446.187782468805,
+      "legality": 0.9999999999999998,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 5.225163123405767e-18,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 6079.833447120084,
+      "rudy_proxy_mean": 2926.5158325764005
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0325836234815957,
+    "sampling_seconds": 0.626114669999879,
+    "legalization_seconds": 0.0036613960000977386
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-32-71",
+    "nodes": 32,
+    "seed": 1,
+    "reference_hpwl": 2368.997267476424,
+    "raw": {
+      "hpwl": 2141.568739500401,
+      "legality": 0.8960600755168635,
+      "overlap_pairs": 38,
+      "overlap_area_pairwise": 0.06453765743289676,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 6672.166582361221,
+      "rudy_proxy_mean": 2709.3781398547617
+    },
+    "final": {
+      "hpwl": 2438.811834696131,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 4.429672062347503e-18,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 6077.611291139896,
+      "rudy_proxy_mean": 3006.155922241215
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0294700919153348,
+    "sampling_seconds": 0.4933802650011785,
+    "legalization_seconds": 0.004362446999948588
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-32-71",
+    "nodes": 32,
+    "seed": 2,
+    "reference_hpwl": 2368.997267476424,
+    "raw": {
+      "hpwl": 2013.6839073552176,
+      "legality": 0.8950745094463248,
+      "overlap_pairs": 42,
+      "overlap_area_pairwise": 0.060614048089594724,
+      "out_of_bounds": 3,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 7319.5864990167,
+      "rudy_proxy_mean": 2593.7952891257746
+    },
+    "final": {
+      "hpwl": 2525.672394780155,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.813924125559792e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 6263.87522902324,
+      "rudy_proxy_mean": 3156.975986758025
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0661356302325453,
+    "sampling_seconds": 0.4984097529995779,
+    "legalization_seconds": 0.0038069830006861594
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-64-72",
+    "nodes": 64,
+    "seed": 0,
+    "reference_hpwl": 1088.6130651314713,
+    "raw": {
+      "hpwl": 1038.2256735038195,
+      "legality": 0.8506899399900281,
+      "overlap_pairs": 104,
+      "overlap_area_pairwise": 0.09899029072748498,
+      "out_of_bounds": 8,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 3143.358209912199,
+      "rudy_proxy_mean": 1367.2346092856637
+    },
+    "final": {
+      "hpwl": 1179.073749219503,
+      "legality": 0.9262586964254966,
+      "overlap_pairs": 26,
+      "overlap_area_pairwise": 0.05120755028189968,
+      "out_of_bounds": 2,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 3402.997533737857,
+      "rudy_proxy_mean": 1480.724829495707
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        0,
+        29,
+        38,
+        33,
+        56,
+        49,
+        22,
+        35
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.0830971875917241,
+    "sampling_seconds": 0.47535765999964497,
+    "legalization_seconds": 0.018709803000092506
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-64-72",
+    "nodes": 64,
+    "seed": 1,
+    "reference_hpwl": 1088.6130651314713,
+    "raw": {
+      "hpwl": 1004.9721120676577,
+      "legality": 0.8449211200815816,
+      "overlap_pairs": 95,
+      "overlap_area_pairwise": 0.10472929784148764,
+      "out_of_bounds": 7,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 3762.525539225206,
+      "rudy_proxy_mean": 1373.1674677321819
+    },
+    "final": {
+      "hpwl": 1280.6871775468296,
+      "legality": 0.9734938114441761,
+      "overlap_pairs": 7,
+      "overlap_area_pairwise": 0.02082332099952637,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 2962.012378089161,
+      "rudy_proxy_mean": 1659.2138014238944
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        18,
+        36,
+        35
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.1764392864347641,
+    "sampling_seconds": 0.47176395200040133,
+    "legalization_seconds": 0.01975612100068247
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-64-72",
+    "nodes": 64,
+    "seed": 2,
+    "reference_hpwl": 1088.6130651314713,
+    "raw": {
+      "hpwl": 1024.8413507270259,
+      "legality": 0.845708889677602,
+      "overlap_pairs": 96,
+      "overlap_area_pairwise": 0.10771388806770157,
+      "out_of_bounds": 8,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 3569.6657425808294,
+      "rudy_proxy_mean": 1399.430418402781
+    },
+    "final": {
+      "hpwl": 1235.4750616682938,
+      "legality": 0.9387613371084523,
+      "overlap_pairs": 19,
+      "overlap_area_pairwise": 0.04700386021028341,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 3434.8021610310766,
+      "rudy_proxy_mean": 1573.475747829763
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        33,
+        2,
+        49,
+        13,
+        31,
+        36,
+        35
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.1349074351951545,
+    "sampling_seconds": 0.46506735799994203,
+    "legalization_seconds": 0.018166738998843357
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-64-73",
+    "nodes": 64,
+    "seed": 0,
+    "reference_hpwl": 1283.2889787253564,
+    "raw": {
+      "hpwl": 1227.547364047758,
+      "legality": 0.9337968105336493,
+      "overlap_pairs": 65,
+      "overlap_area_pairwise": 0.03410226228183357,
+      "out_of_bounds": 10,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 3370.660686969846,
+      "rudy_proxy_mean": 1543.9509885817952
+    },
+    "final": {
+      "hpwl": 1300.9648612786013,
+      "legality": 0.9929779229574262,
+      "overlap_pairs": 2,
+      "overlap_area_pairwise": 0.004899941155958156,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 3305.387609495284,
+      "rudy_proxy_mean": 1625.0367652075392
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        32
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.0137738910302196,
+    "sampling_seconds": 0.4614525299984962,
+    "legalization_seconds": 0.02821286600010353
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-64-73",
+    "nodes": 64,
+    "seed": 1,
+    "reference_hpwl": 1283.2889787253564,
+    "raw": {
+      "hpwl": 1191.2430935992145,
+      "legality": 0.8927012098605602,
+      "overlap_pairs": 80,
+      "overlap_area_pairwise": 0.05782170882781518,
+      "out_of_bounds": 7,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 3647.989577455669,
+      "rudy_proxy_mean": 1544.731550308018
+    },
+    "final": {
+      "hpwl": 1352.1770961452041,
+      "legality": 0.9999999999999997,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.4190816919898243e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 3089.2605940586755,
+      "rudy_proxy_mean": 1677.8030964562786
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0536809078562115,
+    "sampling_seconds": 0.4538754269997298,
+    "legalization_seconds": 0.024906211001507472
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-64-73",
+    "nodes": 64,
+    "seed": 2,
+    "reference_hpwl": 1283.2889787253564,
+    "raw": {
+      "hpwl": 1158.1886674303346,
+      "legality": 0.8837069958825318,
+      "overlap_pairs": 72,
+      "overlap_area_pairwise": 0.06892953769189251,
+      "out_of_bounds": 8,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 4173.904825740372,
+      "rudy_proxy_mean": 1488.0591991979022
+    },
+    "final": {
+      "hpwl": 1333.1045906410814,
+      "legality": 0.9999999999999997,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 2.8963446276013356e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 2928.033927421668,
+      "rudy_proxy_mean": 1664.9271754245933
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.038818701587545,
+    "sampling_seconds": 0.4957889430006617,
+    "legalization_seconds": 0.028660087000389467
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-64-74",
+    "nodes": 64,
+    "seed": 0,
+    "reference_hpwl": 1302.5124708959786,
+    "raw": {
+      "hpwl": 1320.369639869528,
+      "legality": 0.9151777464602863,
+      "overlap_pairs": 73,
+      "overlap_area_pairwise": 0.05441760435850708,
+      "out_of_bounds": 14,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 4601.740975411968,
+      "rudy_proxy_mean": 2011.0183461780034
+    },
+    "final": {
+      "hpwl": 1808.3482003346799,
+      "legality": 0.9329416923805223,
+      "overlap_pairs": 27,
+      "overlap_area_pairwise": 0.05503561850617124,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 5265.9537929424005,
+      "rudy_proxy_mean": 2503.4046724245754
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        59,
+        7,
+        5,
+        26,
+        40,
+        36,
+        23
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.3883538474612411,
+    "sampling_seconds": 0.4918616520008072,
+    "legalization_seconds": 0.021114492999913637
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-64-74",
+    "nodes": 64,
+    "seed": 1,
+    "reference_hpwl": 1302.5124708959786,
+    "raw": {
+      "hpwl": 1338.7872088470485,
+      "legality": 0.890897977446993,
+      "overlap_pairs": 76,
+      "overlap_area_pairwise": 0.07095941751024099,
+      "out_of_bounds": 16,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 4257.80049073635,
+      "rudy_proxy_mean": 1984.353587882161
+    },
+    "final": {
+      "hpwl": 2006.6796677648751,
+      "legality": 0.9270913983239858,
+      "overlap_pairs": 20,
+      "overlap_area_pairwise": 0.06031113480992784,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 6403.5318682593825,
+      "rudy_proxy_mean": 2719.3324193856765
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        59,
+        5,
+        40,
+        36,
+        23,
+        10
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.540622230192169,
+    "sampling_seconds": 0.48778311899877735,
+    "legalization_seconds": 0.021060299000964733
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-64-74",
+    "nodes": 64,
+    "seed": 2,
+    "reference_hpwl": 1302.5124708959786,
+    "raw": {
+      "hpwl": 1355.36343932601,
+      "legality": 0.8899179099093866,
+      "overlap_pairs": 77,
+      "overlap_area_pairwise": 0.0751530860466824,
+      "out_of_bounds": 12,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 4352.6784862998165,
+      "rudy_proxy_mean": 2062.066184710773
+    },
+    "final": {
+      "hpwl": 2046.816252201254,
+      "legality": 0.9525026238287135,
+      "overlap_pairs": 13,
+      "overlap_area_pairwise": 0.03886774321084754,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 5658.342443288645,
+      "rudy_proxy_mean": 2738.5393841673053
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        7,
+        5,
+        36,
+        23
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.571436971189443,
+    "sampling_seconds": 0.5265537800005404,
+    "legalization_seconds": 0.026595512999847415
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-128-75",
+    "nodes": 128,
+    "seed": 0,
+    "reference_hpwl": 7612.429370829951,
+    "raw": {
+      "hpwl": 5339.643905319884,
+      "legality": 0.7566350775893554,
+      "overlap_pairs": 267,
+      "overlap_area_pairwise": 0.1656007089942092,
+      "out_of_bounds": 4,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 33212.21702729893,
+      "rudy_proxy_mean": 7736.281713230312
+    },
+    "final": {
+      "hpwl": 7568.196951161319,
+      "legality": 0.9999999999999997,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 2.476740017229236e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 21984.538767753133,
+      "rudy_proxy_mean": 9982.961561663287
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 0.9941894476107553,
+    "sampling_seconds": 0.5215587689999666,
+    "legalization_seconds": 0.183317270999396
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-128-75",
+    "nodes": 128,
+    "seed": 1,
+    "reference_hpwl": 7612.429370829951,
+    "raw": {
+      "hpwl": 5814.7478181134675,
+      "legality": 0.7547199060057705,
+      "overlap_pairs": 216,
+      "overlap_area_pairwise": 0.15526524943033485,
+      "out_of_bounds": 7,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 32392.074402489518,
+      "rudy_proxy_mean": 8151.997567278031
+    },
+    "final": {
+      "hpwl": 7826.419401626302,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.1726051632838879e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 22726.556761076183,
+      "rudy_proxy_mean": 10179.48754016081
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0281106096847792,
+    "sampling_seconds": 0.5123797350006498,
+    "legalization_seconds": 0.19778884699917398
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-128-75",
+    "nodes": 128,
+    "seed": 2,
+    "reference_hpwl": 7612.429370829951,
+    "raw": {
+      "hpwl": 5491.513322026502,
+      "legality": 0.7626975936720704,
+      "overlap_pairs": 247,
+      "overlap_area_pairwise": 0.1601265315772692,
+      "out_of_bounds": 2,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 30515.569262741687,
+      "rudy_proxy_mean": 7888.099252512437
+    },
+    "final": {
+      "hpwl": 7440.823596755528,
+      "legality": 0.9999999999999982,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 2.822761120882495e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 22090.82316620548,
+      "rudy_proxy_mean": 9815.160133210955
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 0.9774571604260792,
+    "sampling_seconds": 0.5107139279989497,
+    "legalization_seconds": 0.17474851699989813
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-128-76",
+    "nodes": 128,
+    "seed": 0,
+    "reference_hpwl": 2066.60550418192,
+    "raw": {
+      "hpwl": 3317.8712548319695,
+      "legality": 0.8645682081471159,
+      "overlap_pairs": 213,
+      "overlap_area_pairwise": 0.09911125353526422,
+      "out_of_bounds": 13,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 11943.051416100572,
+      "rudy_proxy_mean": 5508.763372430176
+    },
+    "final": {
+      "hpwl": 5716.924639331913,
+      "legality": 0.9615332008166869,
+      "overlap_pairs": 27,
+      "overlap_area_pairwise": 0.032355411865656984,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 12121.691041987513,
+      "rudy_proxy_mean": 7968.710347398388
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        15,
+        42,
+        11,
+        112,
+        70,
+        63,
+        85
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 2.7663357267573896,
+    "sampling_seconds": 0.5080115929995372,
+    "legalization_seconds": 0.15751777600053174
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-128-76",
+    "nodes": 128,
+    "seed": 1,
+    "reference_hpwl": 2066.60550418192,
+    "raw": {
+      "hpwl": 3422.4306603363793,
+      "legality": 0.8175554706054899,
+      "overlap_pairs": 228,
+      "overlap_area_pairwise": 0.12975558891911884,
+      "out_of_bounds": 19,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 13684.53508301288,
+      "rudy_proxy_mean": 5447.192413321198
+    },
+    "final": {
+      "hpwl": 5970.542643548553,
+      "legality": 0.9773897922701665,
+      "overlap_pairs": 15,
+      "overlap_area_pairwise": 0.01614870624527867,
+      "out_of_bounds": 2,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 14964.66206379914,
+      "rudy_proxy_mean": 8061.348961696904
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        111,
+        50,
+        0,
+        43,
+        62
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 2.8890577478220902,
+    "sampling_seconds": 0.5218370399998093,
+    "legalization_seconds": 0.1794314740000118
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-128-76",
+    "nodes": 128,
+    "seed": 2,
+    "reference_hpwl": 2066.60550418192,
+    "raw": {
+      "hpwl": 3139.4436002463644,
+      "legality": 0.8515245932551224,
+      "overlap_pairs": 213,
+      "overlap_area_pairwise": 0.10379773142158849,
+      "out_of_bounds": 14,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 11521.280457197387,
+      "rudy_proxy_mean": 5302.882775877097
+    },
+    "final": {
+      "hpwl": 5271.746870534822,
+      "legality": 0.9583990633678741,
+      "overlap_pairs": 27,
+      "overlap_area_pairwise": 0.030149611937992017,
+      "out_of_bounds": 2,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 13127.259862634786,
+      "rudy_proxy_mean": 7296.31457294052
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        10,
+        70,
+        90,
+        47,
+        63,
+        85,
+        97,
+        111,
+        50,
+        43,
+        62
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 2.5509207537999274,
+    "sampling_seconds": 0.5267304910012172,
+    "legalization_seconds": 0.13581900000099267
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-128-77",
+    "nodes": 128,
+    "seed": 0,
+    "reference_hpwl": 6696.015397629562,
+    "raw": {
+      "hpwl": 5507.468680050966,
+      "legality": 0.7557056887720697,
+      "overlap_pairs": 230,
+      "overlap_area_pairwise": 0.18807186455045705,
+      "out_of_bounds": 17,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 21210.52126917086,
+      "rudy_proxy_mean": 7428.851571336791
+    },
+    "final": {
+      "hpwl": 7550.5213565812255,
+      "legality": 0.9647752621344903,
+      "overlap_pairs": 23,
+      "overlap_area_pairwise": 0.02837498836986406,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 17668.56077950133,
+      "rudy_proxy_mean": 9586.46163391024
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        30,
+        74,
+        5,
+        35,
+        96,
+        42,
+        89
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.1276140970724418,
+    "sampling_seconds": 0.5388181270009227,
+    "legalization_seconds": 0.1515784020011779
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-128-77",
+    "nodes": 128,
+    "seed": 1,
+    "reference_hpwl": 6696.015397629562,
+    "raw": {
+      "hpwl": 5495.752714976564,
+      "legality": 0.7383074420848328,
+      "overlap_pairs": 230,
+      "overlap_area_pairwise": 0.19366188239920853,
+      "out_of_bounds": 15,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 21633.072542079055,
+      "rudy_proxy_mean": 7306.510838681984
+    },
+    "final": {
+      "hpwl": 7499.795511269827,
+      "legality": 0.992236578228455,
+      "overlap_pairs": 7,
+      "overlap_area_pairwise": 0.006100339172879694,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 17416.38243525215,
+      "rudy_proxy_mean": 9447.910214449068
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        74,
+        35
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.120038570091223,
+    "sampling_seconds": 0.5434678790006728,
+    "legalization_seconds": 0.16622185400046874
+  },
+  {
+    "stage": "step_3000",
+    "graph": "matched-128-77",
+    "nodes": 128,
+    "seed": 2,
+    "reference_hpwl": 6696.015397629562,
+    "raw": {
+      "hpwl": 5351.655937000829,
+      "legality": 0.7542154429796002,
+      "overlap_pairs": 240,
+      "overlap_area_pairwise": 0.1943348375726803,
+      "out_of_bounds": 10,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 21256.995473295392,
+      "rudy_proxy_mean": 7303.962627203322
+    },
+    "final": {
+      "hpwl": 7411.949991810292,
+      "legality": 0.9901650009995695,
+      "overlap_pairs": 5,
+      "overlap_area_pairwise": 0.007728142490914052,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 17863.778008138535,
+      "rudy_proxy_mean": 9396.36485164425
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        42,
+        89
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.106919496396943,
+    "sampling_seconds": 0.5534126130005461,
+    "legalization_seconds": 0.1766800149998744
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-32-69",
+    "nodes": 32,
+    "seed": 0,
+    "reference_hpwl": 1077.8135626214917,
+    "raw": {
+      "hpwl": 1044.1223084939154,
+      "legality": 0.977671558619394,
+      "overlap_pairs": 20,
+      "overlap_area_pairwise": 0.009040571091363348,
+      "out_of_bounds": 5,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 3334.261384915271,
+      "rudy_proxy_mean": 1394.9660194736002
+    },
+    "final": {
+      "hpwl": 1343.2146090186302,
+      "legality": 0.9999999999999999,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.5857934745144577e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 3941.957240101988,
+      "rudy_proxy_mean": 1722.1186122111428
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.2462402177901917,
+    "sampling_seconds": 0.46556104100091034,
+    "legalization_seconds": 0.004135881999900448
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-32-69",
+    "nodes": 32,
+    "seed": 1,
+    "reference_hpwl": 1077.8135626214917,
+    "raw": {
+      "hpwl": 1073.5490488613398,
+      "legality": 0.9663654597768827,
+      "overlap_pairs": 20,
+      "overlap_area_pairwise": 0.014291137460118983,
+      "out_of_bounds": 8,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 3015.3120481347414,
+      "rudy_proxy_mean": 1383.2238731588382
+    },
+    "final": {
+      "hpwl": 1248.5010728719087,
+      "legality": 0.9859780944790721,
+      "overlap_pairs": 2,
+      "overlap_area_pairwise": 0.009879188650226986,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 4016.511728680825,
+      "rudy_proxy_mean": 1588.549982379032
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        17
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.1583645967817158,
+    "sampling_seconds": 0.4984851150002214,
+    "legalization_seconds": 0.0038889190000190865
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-32-69",
+    "nodes": 32,
+    "seed": 2,
+    "reference_hpwl": 1077.8135626214917,
+    "raw": {
+      "hpwl": 1084.1857098982714,
+      "legality": 0.9808928862406456,
+      "overlap_pairs": 17,
+      "overlap_area_pairwise": 0.0071049341081741435,
+      "out_of_bounds": 6,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 3070.55833358509,
+      "rudy_proxy_mean": 1450.9035825082037
+    },
+    "final": {
+      "hpwl": 1344.5836409659635,
+      "legality": 0.9779509478137755,
+      "overlap_pairs": 1,
+      "overlap_area_pairwise": 0.015965976938995645,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7241117125647025,
+      "rudy_proxy_peak": 4116.431163769859,
+      "rudy_proxy_mean": 1710.7032477674225
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        14
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.2475104114440956,
+    "sampling_seconds": 0.5030606899999839,
+    "legalization_seconds": 0.004446318000191241
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-32-70",
+    "nodes": 32,
+    "seed": 0,
+    "reference_hpwl": 725.1944706371015,
+    "raw": {
+      "hpwl": 654.1564345941906,
+      "legality": 0.8912696451008856,
+      "overlap_pairs": 25,
+      "overlap_area_pairwise": 0.054908748112201596,
+      "out_of_bounds": 6,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 1764.724798550055,
+      "rudy_proxy_mean": 805.9391061847575
+    },
+    "final": {
+      "hpwl": 729.4604430807959,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 4.702593627656214e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 1839.8384930140307,
+      "rudy_proxy_mean": 922.7360214538304
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0058825220219159,
+    "sampling_seconds": 0.4304731610009185,
+    "legalization_seconds": 0.004849107999689295
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-32-70",
+    "nodes": 32,
+    "seed": 1,
+    "reference_hpwl": 725.1944706371015,
+    "raw": {
+      "hpwl": 657.8104056792024,
+      "legality": 0.9165920980813603,
+      "overlap_pairs": 33,
+      "overlap_area_pairwise": 0.03817174396074297,
+      "out_of_bounds": 5,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 1850.1424348079806,
+      "rudy_proxy_mean": 824.1610143957621
+    },
+    "final": {
+      "hpwl": 722.5623687850468,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 0.0,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 1629.5239030241735,
+      "rudy_proxy_mean": 900.8386625958756
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 0.9963704882502175,
+    "sampling_seconds": 0.42467030599982536,
+    "legalization_seconds": 0.004435102000570623
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-32-70",
+    "nodes": 32,
+    "seed": 2,
+    "reference_hpwl": 725.1944706371015,
+    "raw": {
+      "hpwl": 642.7777839619896,
+      "legality": 0.8930888694776774,
+      "overlap_pairs": 35,
+      "overlap_area_pairwise": 0.05024440487489609,
+      "out_of_bounds": 4,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 2066.5844714826612,
+      "rudy_proxy_mean": 798.6259175800798
+    },
+    "final": {
+      "hpwl": 718.9491682024145,
+      "legality": 0.9983587965665598,
+      "overlap_pairs": 3,
+      "overlap_area_pairwise": 0.001090120888951734,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6642204535645428,
+      "rudy_proxy_peak": 1667.4375356646703,
+      "rudy_proxy_mean": 885.9931181604081
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        3
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 0.9913880997614332,
+    "sampling_seconds": 0.4654649349995452,
+    "legalization_seconds": 0.004118314000152168
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-32-71",
+    "nodes": 32,
+    "seed": 0,
+    "reference_hpwl": 2368.997267476424,
+    "raw": {
+      "hpwl": 2049.9615315380674,
+      "legality": 0.9067159079754371,
+      "overlap_pairs": 44,
+      "overlap_area_pairwise": 0.05786018754827463,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 7102.709697461689,
+      "rudy_proxy_mean": 2642.221424485623
+    },
+    "final": {
+      "hpwl": 2390.1602945965387,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 6.242865211190855e-18,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 5826.021979753383,
+      "rudy_proxy_mean": 2936.87064551077
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0089333269441287,
+    "sampling_seconds": 0.6949012900004163,
+    "legalization_seconds": 0.004323900000599679
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-32-71",
+    "nodes": 32,
+    "seed": 1,
+    "reference_hpwl": 2368.997267476424,
+    "raw": {
+      "hpwl": 2042.1585814775679,
+      "legality": 0.9053284350214345,
+      "overlap_pairs": 43,
+      "overlap_area_pairwise": 0.057029775082915415,
+      "out_of_bounds": 2,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 7228.006982968402,
+      "rudy_proxy_mean": 2682.7445698708834
+    },
+    "final": {
+      "hpwl": 2281.283955188042,
+      "legality": 0.9448484465818894,
+      "overlap_pairs": 8,
+      "overlap_area_pairwise": 0.03452620177037987,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 7154.469858155906,
+      "rudy_proxy_mean": 2999.972372883209
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        7,
+        13
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 0.9629744983278015,
+    "sampling_seconds": 0.6584458780016575,
+    "legalization_seconds": 0.004123657001400716
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-32-71",
+    "nodes": 32,
+    "seed": 2,
+    "reference_hpwl": 2368.997267476424,
+    "raw": {
+      "hpwl": 2003.228294528763,
+      "legality": 0.8531698558398138,
+      "overlap_pairs": 42,
+      "overlap_area_pairwise": 0.09330606035964821,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 8025.402525839296,
+      "rudy_proxy_mean": 2639.64850252661
+    },
+    "final": {
+      "hpwl": 2469.99538408365,
+      "legality": 0.9999999999999997,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 0.0,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6260241032311908,
+      "rudy_proxy_peak": 6084.1250638890115,
+      "rudy_proxy_mean": 3015.287278114394
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.0426332769538458,
+    "sampling_seconds": 0.6587626700002147,
+    "legalization_seconds": 0.004277306999938446
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-64-72",
+    "nodes": 64,
+    "seed": 0,
+    "reference_hpwl": 1088.6130651314713,
+    "raw": {
+      "hpwl": 982.2715191139988,
+      "legality": 0.8347816899218818,
+      "overlap_pairs": 104,
+      "overlap_area_pairwise": 0.12283609395883509,
+      "out_of_bounds": 5,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 3815.9693587107013,
+      "rudy_proxy_mean": 1323.1257569769898
+    },
+    "final": {
+      "hpwl": 1167.652447389778,
+      "legality": 0.8987662985937587,
+      "overlap_pairs": 20,
+      "overlap_area_pairwise": 0.08112372991490292,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 2996.0711538265095,
+      "rudy_proxy_mean": 1508.7135393022863
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        33,
+        54,
+        49,
+        22,
+        13,
+        31,
+        18,
+        36,
+        35
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.0726055793283733,
+    "sampling_seconds": 0.6948867430000973,
+    "legalization_seconds": 0.016856424999787123
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-64-72",
+    "nodes": 64,
+    "seed": 1,
+    "reference_hpwl": 1088.6130651314713,
+    "raw": {
+      "hpwl": 972.8082706842962,
+      "legality": 0.8464311018447468,
+      "overlap_pairs": 98,
+      "overlap_area_pairwise": 0.11530365382376555,
+      "out_of_bounds": 7,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 3785.989637868725,
+      "rudy_proxy_mean": 1291.859941830674
+    },
+    "final": {
+      "hpwl": 1216.4503148361316,
+      "legality": 0.9115669713388393,
+      "overlap_pairs": 32,
+      "overlap_area_pairwise": 0.07271568308354427,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 3196.1420412201524,
+      "rudy_proxy_mean": 1558.9197092042027
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        0,
+        50,
+        38,
+        2,
+        49,
+        31,
+        18,
+        36,
+        35
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.117431302084567,
+    "sampling_seconds": 0.6712348219989508,
+    "legalization_seconds": 0.01793200800057093
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-64-72",
+    "nodes": 64,
+    "seed": 2,
+    "reference_hpwl": 1088.6130651314713,
+    "raw": {
+      "hpwl": 957.4571362928584,
+      "legality": 0.830918847617777,
+      "overlap_pairs": 97,
+      "overlap_area_pairwise": 0.13091158547641696,
+      "out_of_bounds": 5,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 3803.263881290387,
+      "rudy_proxy_mean": 1287.31872092629
+    },
+    "final": {
+      "hpwl": 1254.335694710473,
+      "legality": 0.9555839308153853,
+      "overlap_pairs": 11,
+      "overlap_area_pairwise": 0.03835608139980341,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8013510203421399,
+      "rudy_proxy_peak": 2831.2272174823893,
+      "rudy_proxy_mean": 1544.69168870048
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        33,
+        18,
+        36,
+        35
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.152232813372479,
+    "sampling_seconds": 0.6564216779988783,
+    "legalization_seconds": 0.025661603998742066
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-64-73",
+    "nodes": 64,
+    "seed": 0,
+    "reference_hpwl": 1283.2889787253564,
+    "raw": {
+      "hpwl": 1239.9674701443146,
+      "legality": 0.9420665539647148,
+      "overlap_pairs": 64,
+      "overlap_area_pairwise": 0.028722922209213523,
+      "out_of_bounds": 11,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 3751.6980550281,
+      "rudy_proxy_mean": 1552.3803077512057
+    },
+    "final": {
+      "hpwl": 1310.055225417187,
+      "legality": 0.9881357240113913,
+      "overlap_pairs": 5,
+      "overlap_area_pairwise": 0.008278783307242101,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 3468.3141484711414,
+      "rudy_proxy_mean": 1643.6087860386904
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        20,
+        32
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.0208575364828711,
+    "sampling_seconds": 0.6415259859986691,
+    "legalization_seconds": 0.027407243000197923
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-64-73",
+    "nodes": 64,
+    "seed": 1,
+    "reference_hpwl": 1283.2889787253564,
+    "raw": {
+      "hpwl": 1218.516278585269,
+      "legality": 0.9147017276089534,
+      "overlap_pairs": 58,
+      "overlap_area_pairwise": 0.053044027446396635,
+      "out_of_bounds": 7,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 4478.036891775788,
+      "rudy_proxy_mean": 1548.8559962823294
+    },
+    "final": {
+      "hpwl": 1305.366808365341,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 2.4310160362272103e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 3748.3339799419186,
+      "rudy_proxy_mean": 1633.8311984781797
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 1.017204098224169,
+    "sampling_seconds": 0.6614849899997353,
+    "legalization_seconds": 0.03392003599947202
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-64-73",
+    "nodes": 64,
+    "seed": 2,
+    "reference_hpwl": 1283.2889787253564,
+    "raw": {
+      "hpwl": 1196.2810338150778,
+      "legality": 0.9163550123844025,
+      "overlap_pairs": 69,
+      "overlap_area_pairwise": 0.0511995244997076,
+      "out_of_bounds": 5,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 4187.390411273867,
+      "rudy_proxy_mean": 1521.892743493106
+    },
+    "final": {
+      "hpwl": 1310.9987088682685,
+      "legality": 0.9641080121944487,
+      "overlap_pairs": 8,
+      "overlap_area_pairwise": 0.025045100922604265,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6977908567864579,
+      "rudy_proxy_peak": 3628.3816994838035,
+      "rudy_proxy_mean": 1634.297478234233
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        27,
+        32,
+        45
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.0215927438030639,
+    "sampling_seconds": 0.6441355739989376,
+    "legalization_seconds": 0.025363102000483195
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-64-74",
+    "nodes": 64,
+    "seed": 0,
+    "reference_hpwl": 1302.5124708959786,
+    "raw": {
+      "hpwl": 1266.6555547205487,
+      "legality": 0.9294612380329628,
+      "overlap_pairs": 66,
+      "overlap_area_pairwise": 0.046280486015559556,
+      "out_of_bounds": 12,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 3679.4381558779405,
+      "rudy_proxy_mean": 1949.9057906223743
+    },
+    "final": {
+      "hpwl": 1636.8909494152865,
+      "legality": 0.9517552054151628,
+      "overlap_pairs": 20,
+      "overlap_area_pairwise": 0.03952833925290705,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 4691.147033248361,
+      "rudy_proxy_mean": 2358.6520351570234
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        7,
+        14,
+        36,
+        23,
+        10,
+        52
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.256718062967408,
+    "sampling_seconds": 0.683430645000044,
+    "legalization_seconds": 0.025708897999720648
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-64-74",
+    "nodes": 64,
+    "seed": 1,
+    "reference_hpwl": 1302.5124708959786,
+    "raw": {
+      "hpwl": 1301.4256829723722,
+      "legality": 0.9224022745514555,
+      "overlap_pairs": 63,
+      "overlap_area_pairwise": 0.043731032759893075,
+      "out_of_bounds": 12,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 3740.9161344128406,
+      "rudy_proxy_mean": 1988.0619348927094
+    },
+    "final": {
+      "hpwl": 1905.0346865679187,
+      "legality": 0.9356443090135105,
+      "overlap_pairs": 22,
+      "overlap_area_pairwise": 0.05279316930841087,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 5925.160981385625,
+      "rudy_proxy_mean": 2608.4774398314444
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        59,
+        5,
+        36,
+        23,
+        10,
+        52
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.4625846040901813,
+    "sampling_seconds": 0.6729464259988163,
+    "legalization_seconds": 0.02446255999893765
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-64-74",
+    "nodes": 64,
+    "seed": 2,
+    "reference_hpwl": 1302.5124708959786,
+    "raw": {
+      "hpwl": 1310.8773293851984,
+      "legality": 0.9078014097454938,
+      "overlap_pairs": 59,
+      "overlap_area_pairwise": 0.061424457618947166,
+      "out_of_bounds": 8,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 3718.8937853222496,
+      "rudy_proxy_mean": 1977.1343250800358
+    },
+    "final": {
+      "hpwl": 1742.918752315475,
+      "legality": 0.9277277599049962,
+      "overlap_pairs": 19,
+      "overlap_area_pairwise": 0.057082531081478434,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.8183134805316719,
+      "rudy_proxy_peak": 5108.120964665547,
+      "rudy_proxy_mean": 2437.7993567261215
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        34,
+        26,
+        40,
+        36,
+        23,
+        10,
+        52
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.3381205871422848,
+    "sampling_seconds": 0.575361477000115,
+    "legalization_seconds": 0.026724894998551463
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-128-75",
+    "nodes": 128,
+    "seed": 0,
+    "reference_hpwl": 7612.429370829951,
+    "raw": {
+      "hpwl": 4977.643586270609,
+      "legality": 0.680576977208592,
+      "overlap_pairs": 316,
+      "overlap_area_pairwise": 0.23621799023087114,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 34606.63863960869,
+      "rudy_proxy_mean": 7510.687246180898
+    },
+    "final": {
+      "hpwl": 7159.743132128955,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.4520294540789494e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 20730.5855029953,
+      "rudy_proxy_mean": 9615.276327268333
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 0.9405332756930864,
+    "sampling_seconds": 0.6057544430004782,
+    "legalization_seconds": 0.18489908199990168
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-128-75",
+    "nodes": 128,
+    "seed": 1,
+    "reference_hpwl": 7612.429370829951,
+    "raw": {
+      "hpwl": 5108.667607546154,
+      "legality": 0.6968606701113238,
+      "overlap_pairs": 293,
+      "overlap_area_pairwise": 0.2256749882219849,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 36501.7960679103,
+      "rudy_proxy_mean": 7657.123031804993
+    },
+    "final": {
+      "hpwl": 7150.51526077854,
+      "legality": 0.9999999999999992,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 8.476201111224795e-18,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 21298.460590162897,
+      "rudy_proxy_mean": 9586.988267071918
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 0.9393210645971418,
+    "sampling_seconds": 0.5284313860011025,
+    "legalization_seconds": 0.1923149869999179
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-128-75",
+    "nodes": 128,
+    "seed": 2,
+    "reference_hpwl": 7612.429370829951,
+    "raw": {
+      "hpwl": 5001.584288161879,
+      "legality": 0.6906014997754062,
+      "overlap_pairs": 302,
+      "overlap_area_pairwise": 0.23136000019101846,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 34694.00003659199,
+      "rudy_proxy_mean": 7514.027569294891
+    },
+    "final": {
+      "hpwl": 7121.972603052869,
+      "legality": 1.0,
+      "overlap_pairs": 0,
+      "overlap_area_pairwise": 1.9720191900503607e-17,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": true,
+      "utilization": 0.6139875044578594,
+      "rudy_proxy_peak": 19773.587309225237,
+      "rudy_proxy_mean": 9557.455892384889
+    },
+    "packing": {
+      "packing_failed_nodes": [],
+      "packing_success": true
+    },
+    "hpwl_ratio": 0.9355715838026082,
+    "sampling_seconds": 0.5415286289990036,
+    "legalization_seconds": 0.18076708099943062
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-128-76",
+    "nodes": 128,
+    "seed": 0,
+    "reference_hpwl": 2066.60550418192,
+    "raw": {
+      "hpwl": 2622.5894497531335,
+      "legality": 0.8626691164197259,
+      "overlap_pairs": 203,
+      "overlap_area_pairwise": 0.09908697461921717,
+      "out_of_bounds": 12,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 13355.03372211645,
+      "rudy_proxy_mean": 4675.471928198385
+    },
+    "final": {
+      "hpwl": 4983.410704718331,
+      "legality": 0.9570208158211533,
+      "overlap_pairs": 34,
+      "overlap_area_pairwise": 0.03547897584892931,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 12366.584263105267,
+      "rudy_proxy_mean": 7155.006289540015
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        15,
+        42,
+        98,
+        112,
+        10,
+        70,
+        97,
+        83,
+        111,
+        50,
+        43,
+        62
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 2.411399125103486,
+    "sampling_seconds": 0.5104792370002542,
+    "legalization_seconds": 0.178411156999573
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-128-76",
+    "nodes": 128,
+    "seed": 1,
+    "reference_hpwl": 2066.60550418192,
+    "raw": {
+      "hpwl": 2539.025982780695,
+      "legality": 0.8751170129516721,
+      "overlap_pairs": 199,
+      "overlap_area_pairwise": 0.09206121380199268,
+      "out_of_bounds": 14,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 11340.01711454955,
+      "rudy_proxy_mean": 4633.242307613529
+    },
+    "final": {
+      "hpwl": 4479.416585251856,
+      "legality": 0.9554329972386819,
+      "overlap_pairs": 30,
+      "overlap_area_pairwise": 0.03379424767574014,
+      "out_of_bounds": 2,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 10942.781619034537,
+      "rudy_proxy_mean": 6660.886108225849
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        69,
+        15,
+        98,
+        112,
+        10,
+        70,
+        63,
+        111,
+        50,
+        43,
+        62
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 2.1675237853511207,
+    "sampling_seconds": 0.5207946490008908,
+    "legalization_seconds": 0.1762361979999696
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-128-76",
+    "nodes": 128,
+    "seed": 2,
+    "reference_hpwl": 2066.60550418192,
+    "raw": {
+      "hpwl": 2862.1114146111377,
+      "legality": 0.8559121843255599,
+      "overlap_pairs": 199,
+      "overlap_area_pairwise": 0.11124371183788764,
+      "out_of_bounds": 11,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 12188.930236451075,
+      "rudy_proxy_mean": 5042.113638200935
+    },
+    "final": {
+      "hpwl": 5359.201698521215,
+      "legality": 0.9676137497197251,
+      "overlap_pairs": 23,
+      "overlap_area_pairwise": 0.024746680091198618,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7918994527472487,
+      "rudy_proxy_peak": 11659.63743910351,
+      "rudy_proxy_mean": 7501.114883366484
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        112,
+        10,
+        70,
+        111,
+        50,
+        0,
+        43,
+        62
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 2.593238858445164,
+    "sampling_seconds": 0.5665021879995038,
+    "legalization_seconds": 0.17660997600069095
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-128-77",
+    "nodes": 128,
+    "seed": 0,
+    "reference_hpwl": 6696.015397629562,
+    "raw": {
+      "hpwl": 5156.670368916528,
+      "legality": 0.7392345747686644,
+      "overlap_pairs": 237,
+      "overlap_area_pairwise": 0.2176199709145519,
+      "out_of_bounds": 4,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 22603.70344658037,
+      "rudy_proxy_mean": 7066.78907611214
+    },
+    "final": {
+      "hpwl": 7264.9981034673165,
+      "legality": 0.9660307777518669,
+      "overlap_pairs": 25,
+      "overlap_area_pairwise": 0.026692325014733558,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 17130.28088467109,
+      "rudy_proxy_mean": 9200.05079914519
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        68,
+        74,
+        5,
+        35,
+        26,
+        96,
+        42,
+        89
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.0849733269787847,
+    "sampling_seconds": 0.5643498429999454,
+    "legalization_seconds": 0.17085250200034352
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-128-77",
+    "nodes": 128,
+    "seed": 1,
+    "reference_hpwl": 6696.015397629562,
+    "raw": {
+      "hpwl": 5193.922646604948,
+      "legality": 0.7579083006082593,
+      "overlap_pairs": 267,
+      "overlap_area_pairwise": 0.21505921769296485,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 23211.409395956736,
+      "rudy_proxy_mean": 7223.00939706889
+    },
+    "final": {
+      "hpwl": 7368.354752470092,
+      "legality": 0.9834908214325985,
+      "overlap_pairs": 11,
+      "overlap_area_pairwise": 0.01297257725915603,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 16775.944785136246,
+      "rudy_proxy_mean": 9316.854298284565
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        35,
+        96,
+        42,
+        89
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.1004088722792575,
+    "sampling_seconds": 0.5638658919997397,
+    "legalization_seconds": 0.17947299900151847
+  },
+  {
+    "stage": "step_6000",
+    "graph": "matched-128-77",
+    "nodes": 128,
+    "seed": 2,
+    "reference_hpwl": 6696.015397629562,
+    "raw": {
+      "hpwl": 5144.601774538146,
+      "legality": 0.7426532252732619,
+      "overlap_pairs": 267,
+      "overlap_area_pairwise": 0.22315046247768197,
+      "out_of_bounds": 1,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 22043.86734633915,
+      "rudy_proxy_mean": 7059.412065610093
+    },
+    "final": {
+      "hpwl": 7121.3523184353835,
+      "legality": 0.9700591564800775,
+      "overlap_pairs": 22,
+      "overlap_area_pairwise": 0.023526906816154113,
+      "out_of_bounds": 0,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7857796925627478,
+      "rudy_proxy_peak": 17124.82631801257,
+      "rudy_proxy_mean": 9070.316631871367
+    },
+    "packing": {
+      "packing_failed_nodes": [
+        68,
+        74,
+        5,
+        35,
+        96,
+        42,
+        89
+      ],
+      "packing_success": false
+    },
+    "hpwl_ratio": 1.06352089945259,
+    "sampling_seconds": 0.5360092830014764,
+    "legalization_seconds": 0.16483097200034535
+  }
+]

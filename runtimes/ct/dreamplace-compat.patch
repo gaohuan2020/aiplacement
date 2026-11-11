@@ -1,0 +1,53 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 56a0e9c..76dc2d1 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -46,7 +46,7 @@ set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
+ 
+ include(cmake/TorchExtension.cmake)
+ 
+-set(CMAKE_CXX_STANDARD 14)
++set(CMAKE_CXX_STANDARD 17)
+ set(CMAKE_CXX_STANDARD_REQUIRED ON)
+ 
+ # without this, clang will complain about linking 
+diff --git a/cmake/TorchExtension.cmake b/cmake/TorchExtension.cmake
+index dd9059a..b997446 100644
+--- a/cmake/TorchExtension.cmake
++++ b/cmake/TorchExtension.cmake
+@@ -2,7 +2,7 @@
+ # @author Zizheng Guo
+ # @brief Use CMake to compile PyTorch extensions
+ 
+-add_subdirectory(thirdparty/pybind11)
++find_package(pybind11 CONFIG REQUIRED)
+ 
+ execute_process(COMMAND ${PYTHON_EXECUTABLE} -c 
+   "import torch; print(torch.__path__[0]); print(int(torch.cuda.is_available())); print(torch.__version__);" 
+diff --git a/dreamplace/NonLinearPlace.py b/dreamplace/NonLinearPlace.py
+index 0af9fc1..d9b8ed7 100644
+--- a/dreamplace/NonLinearPlace.py
++++ b/dreamplace/NonLinearPlace.py
+@@ -274,7 +274,7 @@ class NonLinearPlace(BasicPlace.BasicPlace):
+                                 % ", ".join(["%.3E" % i for i in model.density_weight.cpu().numpy().tolist()])
+                             )
+ 
+-                    optimizer.zero_grad()
++                    optimizer.zero_grad(set_to_none=False)
+ 
+                     # t1 = time.time()
+                     cur_metric.evaluate(placedb, eval_ops, pos, model.data_collections)
+diff --git a/dreamplace/ops/utility/src/torch.h b/dreamplace/ops/utility/src/torch.h
+index 2709bcf..657c3f6 100644
+--- a/dreamplace/ops/utility/src/torch.h
++++ b/dreamplace/ops/utility/src/torch.h
+@@ -10,6 +10,9 @@
+ /// As torch may change the header inclusion conventions, it is better to manage
+ /// it in a consistent way.
+ #if TORCH_MAJOR_VERSION >= 1
++#ifdef assert_msg
++#undef assert_msg
++#endif
+ #include <torch/extension.h>
+ 
+ #if TORCH_MINOR_VERSION >= 3

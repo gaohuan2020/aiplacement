@@ -1,0 +1,12 @@
+output: results/ariane-diffusion
+datasets: [data/processed/ariane.json]
+budgets: [32, 64, 128]
+seeds: [0, 1, 2]
+partition_methods: [connectivity]
+initializers: [spectral, diffusion]
+checkpoint: results/train-author-small/latest.pt
+sampling_steps: 50
+guidance: [none, joint]
+context_nodes: 8
+refinement_passes: 3
+device: cuda

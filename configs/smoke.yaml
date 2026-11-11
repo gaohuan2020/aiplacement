@@ -1,38 +1,9 @@
-seed: 61
-data:
-  root: outputs/dataset
-  num_samples: 1000
-  splits: [800, 100, 100]
-  min_nodes: 32
-  max_nodes: 128
-  density_low: 0.75
-  density_high: 0.90
-  aspect_low: 0.25
-  aspect_high: 1.0
-  size_scale: 0.08
-  size_min: 0.02
-  size_max: 0.35
-  scale_low: 0.05
-  scale_high: 1.6
-  max_edge_probability: 0.9
-  edge_multiplier: 0.0212
-  edge_exponent: -1.42
-model:
-  hidden_dim: 256
-  depth: 6
-  heads: 8
-  graph_layers: 2
-  fourier_dim: 32
-  dropout: 0.0
-train:
-  output_dir: outputs/runs/smoke
-  batch_size: 16
-  epochs: 20
-  learning_rate: 0.0003
-  weight_decay: 0.01
-  ema_decay: 0.999
-  num_workers: 0
-  sample_steps: 50
-  eval_every: 1
-  max_train_samples: null
-
+output: results/smoke
+datasets:
+  - data/processed/synth256.json
+  - data/processed/toy.json
+budgets: [32, 64, 128]
+seeds: [0, 1, 2]
+partition_methods: [connectivity, random]
+initializers: [spectral]
+context_nodes: 8

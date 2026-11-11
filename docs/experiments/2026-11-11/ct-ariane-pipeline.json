@@ -1,0 +1,180 @@
+{
+  "grouping": {
+    "backend": "circuit_training.Grouping",
+    "partition_backend": "connectivity",
+    "upstream_sha": "c417a3a13f40867b649c719c03daaf1b39a909bc",
+    "original_nodes": 2163,
+    "grouped_nodes": 2163,
+    "original_stdcells": 0,
+    "soft_macros": 799,
+    "fixed_standard_cell_groups": 0,
+    "cell_area_utilization": 0.7,
+    "original_standard_cell_area": 0,
+    "grouped_soft_macro_area": 24713.795754265717,
+    "model_budget_enforced_by": "HierarchicalPlacer (grouped graph can exceed budget)",
+    "reused": [
+      "read_netlist",
+      "Grouping.setup_fixed_groups",
+      "Grouping.write_metis_file",
+      "Grouping.write_metis_fix_file",
+      "Grouping.write_grouped_netlist"
+    ],
+    "netlist": "results/ct-pipeline-ariane128-v2/grouping/netlist.pb.txt",
+    "placement": "results/ct-pipeline-ariane128-v2/grouping/initial.plc",
+    "canonical": "results/ct-pipeline-ariane128-v2/grouping/netlist.json",
+    "source_netlist": "vendor/circuit_training/circuit_training/environment/test_data/ariane/netlist.pb.txt",
+    "prepared_netlist": "results/ct-pipeline-ariane128-v2/grouping/input.pb.txt",
+    "worker_seconds": 21.71372768099991
+  },
+  "reference": {
+    "scores": {
+      "backend": "tilos",
+      "wirelength": 834660.6881870029,
+      "wirelength_cost": 0.05018660769390266,
+      "density_cost": 0.7564011203949592,
+      "congestion_cost": 0.9845656489587647
+    },
+    "geometry": {
+      "hpwl": 834660.6882864294,
+      "legality": 0.8821237024977041,
+      "overlap_pairs": 1522,
+      "overlap_area_pairwise": 14367.147276107238,
+      "out_of_bounds": 12,
+      "fixed_violations": 0,
+      "blockage_violations": 0,
+      "blockage_overlap_area": 0.0,
+      "legal": false,
+      "utilization": 0.7856025117227697,
+      "rudy_proxy_peak": 146.68174977624088,
+      "rudy_proxy_mean": 20.559018149029086
+    },
+    "canonical": "results/ct-pipeline-ariane128-v2/reference/netlist.json",
+    "upstream_sha": "c417a3a13f40867b649c719c03daaf1b39a909bc",
+    "backend": "tilos",
+    "plc_implementation_sha": "20eddb6b35232e86e6008b9deec8da77633a2f07",
+    "backend_adaptations": [
+      "shared placement/congestion grid",
+      "stdcells represented as dimension-preserving singleton soft macros",
+      "pin locations and fanout exposed through original PLC API"
+    ],
+    "source_netlist": "vendor/circuit_training/circuit_training/environment/test_data/ariane/netlist.pb.txt",
+    "prepared_netlist": "results/ct-pipeline-ariane128-v2/reference/input.pb.txt",
+    "worker_seconds": 18.979727032000483
+  },
+  "runs": [
+    {
+      "budget": 128,
+      "max_input_nodes": 122,
+      "physical_handoff_clearance": 0.00035664,
+      "coarse_geometry": {
+        "hpwl": 2850383.4024842074,
+        "legality": 1.0,
+        "overlap_pairs": 0,
+        "overlap_area_pairwise": 0.0,
+        "out_of_bounds": 0,
+        "fixed_violations": 0,
+        "blockage_violations": 0,
+        "blockage_overlap_area": 0.0,
+        "legal": true,
+        "utilization": 0.7856025103362803,
+        "rudy_proxy_peak": 133.5539535065238,
+        "rudy_proxy_mean": 41.3413872506594
+      },
+      "reflow": {
+        "reference_before": {
+          "backend": "tilos",
+          "wirelength": 834660.6881870029,
+          "wirelength_cost": 0.05018660769390266,
+          "density_cost": 0.7564011203949592,
+          "congestion_cost": 0.9845656489587647
+        },
+        "before": {
+          "backend": "tilos",
+          "wirelength": 2850383.402601498,
+          "wirelength_cost": 0.1713882966194314,
+          "density_cost": 0.5000000000000001,
+          "congestion_cost": 1.3090360686576983
+        },
+        "global_scores": {
+          "backend": "tilos",
+          "wirelength": 814238.807752893,
+          "wirelength_cost": 0.04895867769046055,
+          "density_cost": 1.3354864763251022,
+          "congestion_cost": 0.99836283236299
+        },
+        "global_geometry": {
+          "hpwl": 814238.8077868646,
+          "legality": 0.7750223677528987,
+          "overlap_pairs": 8294,
+          "overlap_area_pairwise": 146792.5666670839,
+          "out_of_bounds": 0,
+          "fixed_violations": 0,
+          "blockage_violations": 0,
+          "blockage_overlap_area": 0.0,
+          "legal": false,
+          "utilization": 0.7856025117227697,
+          "rudy_proxy_peak": 467.3970437794092,
+          "rudy_proxy_mean": 19.51601249138871
+        },
+        "scores": {
+          "backend": "tilos",
+          "wirelength": 2777620.2880344056,
+          "wirelength_cost": 0.1670131847481664,
+          "density_cost": 0.5000000000000001,
+          "congestion_cost": 1.234096647761922
+        },
+        "final_legalization": {
+          "packing_failed_nodes": [],
+          "packing_success": true
+        },
+        "baseline_geometry": {
+          "hpwl": 2850383.402543309,
+          "legality": 1.0,
+          "overlap_pairs": 0,
+          "overlap_area_pairwise": 0.0,
+          "out_of_bounds": 0,
+          "fixed_violations": 0,
+          "blockage_violations": 0,
+          "blockage_overlap_area": 0.0,
+          "legal": true,
+          "utilization": 0.7856025117227697,
+          "rudy_proxy_peak": 133.55395349536496,
+          "rudy_proxy_mean": 41.341387248355545
+        },
+        "fallback_to_feasible_initialization": false,
+        "hard_macro_locations_preserved": true,
+        "restored_float32_roundoff_max": 2.292674827231167e-05,
+        "hard_macros": 133,
+        "movable_stdcells": 0,
+        "implementation": "circuit_training.dreamplace.dreamplace_core.optimize_using_dreamplace",
+        "note": "Original CT/DREAMPlace global placement followed by local MaxRects legalization; no site/row detailed-placement guarantee",
+        "geometry": {
+          "hpwl": 2777620.2880511074,
+          "legality": 0.9999999999999969,
+          "overlap_pairs": 0,
+          "overlap_area_pairwise": 8.715511950855385e-13,
+          "out_of_bounds": 0,
+          "fixed_violations": 0,
+          "blockage_violations": 0,
+          "blockage_overlap_area": 0.0,
+          "legal": true,
+          "utilization": 0.7856025117227697,
+          "rudy_proxy_peak": 156.31454974738756,
+          "rudy_proxy_mean": 40.66106315820954
+        },
+        "canonical": "results/ct-pipeline-ariane128-v2/budget128/reflow/netlist.json",
+        "upstream_sha": "c417a3a13f40867b649c719c03daaf1b39a909bc",
+        "backend": "tilos",
+        "plc_implementation_sha": "20eddb6b35232e86e6008b9deec8da77633a2f07",
+        "backend_adaptations": [
+          "shared placement/congestion grid",
+          "stdcells represented as dimension-preserving singleton soft macros",
+          "pin locations and fanout exposed through original PLC API"
+        ],
+        "source_netlist": "vendor/circuit_training/circuit_training/environment/test_data/ariane/netlist.pb.txt",
+        "prepared_netlist": "results/ct-pipeline-ariane128-v2/budget128/reflow/input.pb.txt",
+        "worker_seconds": 97.80304545099989
+      }
+    }
+  ]
+}

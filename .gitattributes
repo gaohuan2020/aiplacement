@@ -1,0 +1,2 @@
+# Patch context preserves whitespace from the pinned upstream sources.
+*.patch -whitespace
