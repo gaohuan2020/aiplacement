@@ -255,6 +255,15 @@ def box_regions(members, region, xy, graph, pack=None, pack_scale=1.5):
     the predicted position with the group's fair share of the parent area keeps the
     frame where the group actually is; frames may overlap, which legalization
     resolves, and no cell is ever allocated a frame that excludes it by construction.
+
+    Ownership is *not* geometric.  The hierarchy partition already assigns every
+    movable cell to exactly one group of exactly one record (singletons are the
+    leaves), so overlapping frames are contextual only: they let boundary anchors
+    and neighbouring groups be modelled together without granting a second output
+    owner.  A local graph's anchors are fixed inputs and are never written to the
+    assembled placement.  Physical overlap between predictions from different
+    frames is expected and is removed by row/site legalization, not by this
+    allocator.
     """
     x0, y0, x1, y1 = region
     frames = []

@@ -1,0 +1,48 @@
+# Experiment profile for the RocketTile phase-1 (1,530-record) corrected run.
+#
+# This file holds the machine paths, experiment identity, integrity
+# expectations and run budget.  Reusable pipeline logic and algorithm
+# hyperparameters (batch size, learning rate, sampling steps, validation
+# cadence) stay in the code.  Relative paths below are resolved against
+# `root`; absolute paths are used verbatim.
+#
+# Precedence: CLI options > RKT_* environment variables > this file > built-in
+# defaults.  Copy this file, edit the paths for another machine, and run:
+#   python operations/run_corrected_pipeline.py --config my-profile.yaml --plan
+#
+# `root` defaults to two directories above the repository (the layout with
+# experiments/, checkpoints/, datasets/ and envs/).
+# root: /data/fengliyu/AI_Placement
+
+candidate: phase1-1530
+
+experiment: experiments/rockettile-phase1-1530-20261207
+checkpoint: checkpoints/rockettile-phase1-1530-20261207
+graph: datasets/rockettile-original/graph/rockettile-original.json.gz
+warm_start: checkpoints/rockettile-corrected-20261202/latest.pt
+hierarchy: datasets/rockettile-phase1-1530-20261207
+# Defaults to <hierarchy>/dataset when omitted.
+dataset: datasets/rockettile-phase1-1530-20261207/dataset
+
+ai_placement: envs/small-v2/bin/ai-placement
+python: envs/small-v2/bin/python
+
+# Integrity expectations.  These are intentionally fixed: a changed graph,
+# trace, dataset or split is an error, not a silent rerun.
+graph_sha: 673bee6166c63341780994ac8239890692e393da9fc4f42d1054b36cb6149399
+trace_sha: 1ef7f9cfe0c366acea965be82c6fccf251833990d4ed09e992513adf44a8b072
+expected_records: 1530
+expected_samples: 2683
+expected_splits: {train: 2020, val: 301, test: 362}
+expected_unique_val: 161
+expected_root_train: 1
+
+# Reference metric: the prior Small v2 6,000-step model, verified artifact.
+baseline_hpwl: 9201567447
+
+seeds: [0, 1, 2]
+steps: 30000
+patience: 8
+workers: 12
+threads: 8
+# device: cpu            # override with --device or RKT_DEVICE

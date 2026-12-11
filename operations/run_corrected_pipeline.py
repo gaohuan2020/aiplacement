@@ -1,6 +1,20 @@
 #!/usr/bin/env python3
 """Persistent, resumable, stage-gated RocketTile corrected pipeline.
 
+Machine paths, experiment identity, integrity expectations and the run budget
+live in a YAML/JSON profile (default:
+``operations/configs/rockettile-phase1-1530.yaml``; override with
+``--config``).  The code below is reusable pipeline logic; algorithm
+hyperparameters (batch size, learning rate, sampling steps, validation
+cadence) remain code constants.  Paths in a profile are resolved against
+``root`` when relative; integrity expectations (graph/trace SHA-256, sample
+counts, baseline HPWL) stay explicit and fail closed instead of being silently
+relaxed.
+
+Precedence: CLI options > ``RKT_*`` environment variables > profile > built-in
+defaults.  ``--root`` relocates the whole layout (``experiments/``,
+``checkpoints/``, ``datasets/``) without editing source.
+
 Stages (each gated on the previous one's success; re-running resumes):
   1 hierarchy   validate the promoted 1,530-record Phase-1 trace
   2 dataset     validate the promoted Phase-1 dataset; emission is bypassed
@@ -17,6 +31,7 @@ stage. A failed stage stops the pipeline (no invalid downstream stage runs).
 
 from __future__ import annotations
 
+import argparse
 import fcntl
 import gzip
 import hashlib
@@ -31,30 +46,201 @@ import tempfile
 import time
 from pathlib import Path
 
-ROOT = Path("/data/fengliyu/AI_Placement")
-REPO = ROOT / "project/aiplacement"
-EXP = ROOT / "experiments/rockettile-phase1-1530-20261207"
-CKPT = ROOT / "checkpoints/rockettile-phase1-1530-20261207"
-GRAPH = ROOT / "datasets/rockettile-original/graph/rockettile-original.json.gz"
-GRAPH_SHA = "673bee6166c63341780994ac8239890692e393da9fc4f42d1054b36cb6149399"
-WARM = ROOT / "checkpoints/rockettile-corrected-20261202/latest.pt"
-DATASET = ROOT / "datasets/rockettile-phase1-1530-20261207/dataset"
-HIER = ROOT / "datasets/rockettile-phase1-1530-20261207"
-CANDIDATE = "phase1-1530"
-TRACE_SHA = "1ef7f9cfe0c366acea965be82c6fccf251833990d4ed09e992513adf44a8b072"
-EXPECTED_RECORDS = 1530
-EXPECTED_SAMPLES = 2683
-EXPECTED_SPLITS = {"train": 2020, "val": 301, "test": 362}
-EXPECTED_UNIQUE_VAL = 161
-EXPECTED_ROOT_TRAIN = 1
-AI = ROOT / "envs/small-v2/bin/ai-placement"
-PY = ROOT / "envs/small-v2/bin/python"
-BASELINE_HPWL = 9201567447
-SEEDS = (0, 1, 2)
-TRAIN_STEPS = int(os.environ.get("RKT_STEPS", "30000"))
-PATIENCE = int(os.environ.get("RKT_PATIENCE", "8"))
-WORKERS = int(os.environ.get("RKT_WORKERS", "12"))
-THREADS = int(os.environ.get("RKT_THREADS", "8"))
+import yaml
+
+_PIPELINE_DIR = Path(__file__).resolve().parent
+_REPO_ROOT = _PIPELINE_DIR.parent
+# The default layout keeps experiments/, checkpoints/, datasets/ and envs/ two
+# directories above the repository.  Any machine can override it with --root.
+_DEFAULT_ROOT = _REPO_ROOT.parents[1] if len(_REPO_ROOT.parents) > 1 else _REPO_ROOT.parent
+_DEFAULT_CONFIG = _PIPELINE_DIR / "configs" / "rockettile-phase1-1530.yaml"
+
+PROFILE_KEYS = {
+    "root", "repo", "experiment", "checkpoint", "graph", "graph_sha", "warm_start",
+    "dataset", "hierarchy", "ai_placement", "python", "candidate", "trace_sha",
+    "expected_records", "expected_samples", "expected_splits", "expected_unique_val",
+    "expected_root_train", "baseline_hpwl", "seeds", "steps", "patience", "workers",
+    "threads", "device",
+}
+REQUIRED_PROFILE_KEYS = (
+    "experiment", "checkpoint", "graph", "graph_sha", "warm_start", "candidate",
+    "hierarchy", "trace_sha", "expected_records", "expected_samples", "expected_splits",
+    "expected_unique_val", "expected_root_train", "baseline_hpwl", "seeds",
+    "ai_placement", "python",
+)
+ENV_OVERRIDES = {
+    "root": "RKT_ROOT",
+    "device": "RKT_DEVICE",
+    "steps": "RKT_STEPS",
+    "patience": "RKT_PATIENCE",
+    "workers": "RKT_WORKERS",
+    "threads": "RKT_THREADS",
+}
+
+
+class ConfigError(RuntimeError):
+    """The pipeline configuration is missing, malformed or contradictory."""
+
+
+def _blank(value) -> bool:
+    return value is None or (isinstance(value, str) and not value.strip())
+
+
+def _as_int(name: str, value) -> int:
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        raise ConfigError(f"{name} must be an integer, got {value!r}") from None
+
+
+def _read_profile(path: Path) -> dict:
+    if not path.is_file():
+        raise ConfigError(f"pipeline config not found: {path}")
+    try:
+        payload = yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as error:
+        raise ConfigError(f"cannot parse pipeline config {path}: {error}") from error
+    if payload is None:
+        return {}
+    if not isinstance(payload, dict):
+        raise ConfigError(f"pipeline config {path} must contain a mapping")
+    unknown = sorted(set(payload) - PROFILE_KEYS)
+    if unknown:
+        raise ConfigError(
+            f"unknown pipeline config keys in {path}: {', '.join(unknown)}; "
+            f"allowed keys: {', '.join(sorted(PROFILE_KEYS))}"
+        )
+    return payload
+
+
+CONFIG_FIELDS = (
+    "root", "repo", "experiment", "checkpoint", "graph", "graph_sha", "warm_start",
+    "dataset", "hierarchy", "ai_placement", "python", "candidate", "trace_sha",
+    "expected_records", "expected_samples", "expected_splits", "expected_unique_val",
+    "expected_root_train", "baseline_hpwl", "seeds", "steps", "patience", "workers",
+    "threads", "device",
+)
+_PATH_FIELDS = ("root", "repo", "experiment", "checkpoint", "graph", "warm_start",
+                "dataset", "hierarchy", "ai_placement", "python")
+
+
+class Config:
+    """Resolved pipeline configuration (all paths absolute)."""
+
+    def __init__(self, **values):
+        for key in CONFIG_FIELDS:
+            setattr(self, key, values[key])
+
+    @classmethod
+    def from_sources(cls, config_path=None, cli=None) -> "Config":
+        cli = {key: value for key, value in (cli or {}).items() if value is not None}
+        merged = {"root": None, "repo": None, "device": "cpu",
+                  "steps": 30000, "patience": 8, "workers": 12, "threads": 8}
+        merged.update(_read_profile(Path(config_path) if config_path else _DEFAULT_CONFIG))
+        for key, name in ENV_OVERRIDES.items():
+            value = os.environ.get(name)
+            if not _blank(value):
+                merged[key] = value
+        merged.update(cli)
+
+        missing = sorted(key for key in REQUIRED_PROFILE_KEYS if _blank(merged.get(key)))
+        if missing:
+            raise ConfigError(
+                "missing required pipeline config values: "
+                + ", ".join(missing)
+                + f"; add them to {Path(config_path) if config_path else _DEFAULT_CONFIG}"
+                + " or pass the matching CLI option"
+            )
+
+        root = (Path(str(merged["root"])).expanduser() if not _blank(merged.get("root"))
+                else _DEFAULT_ROOT)
+        repo = (Path(str(merged["repo"])).expanduser() if not _blank(merged.get("repo"))
+                else _REPO_ROOT)
+        root = root.resolve()
+        if not repo.is_absolute():
+            repo = root / repo
+
+        def path_of(key: str) -> Path:
+            value = Path(str(merged[key])).expanduser()
+            return value if value.is_absolute() else (root / value)
+
+        hierarchy = path_of("hierarchy")
+        dataset = (path_of("dataset") if not _blank(merged.get("dataset"))
+                   else hierarchy / "dataset")
+        splits = merged["expected_splits"]
+        if not isinstance(splits, dict) or set(splits) != {"train", "val", "test"}:
+            raise ConfigError(
+                "expected_splits must be a mapping with exactly train, val and test counts"
+            )
+        seeds = merged["seeds"]
+        if not isinstance(seeds, (list, tuple)) or not seeds:
+            raise ConfigError("seeds must be a non-empty list of integers")
+        return cls(
+            root=root,
+            repo=repo.resolve(),
+            experiment=path_of("experiment"),
+            checkpoint=path_of("checkpoint"),
+            graph=path_of("graph"),
+            graph_sha=str(merged["graph_sha"]).strip(),
+            warm_start=path_of("warm_start"),
+            dataset=dataset,
+            hierarchy=hierarchy,
+            ai_placement=path_of("ai_placement"),
+            python=path_of("python"),
+            candidate=str(merged["candidate"]),
+            trace_sha=str(merged["trace_sha"]).strip(),
+            expected_records=_as_int("expected_records", merged["expected_records"]),
+            expected_samples=_as_int("expected_samples", merged["expected_samples"]),
+            expected_splits={key: _as_int(f"expected_splits.{key}", value)
+                             for key, value in splits.items()},
+            expected_unique_val=_as_int("expected_unique_val", merged["expected_unique_val"]),
+            expected_root_train=_as_int("expected_root_train", merged["expected_root_train"]),
+            baseline_hpwl=_as_int("baseline_hpwl", merged["baseline_hpwl"]),
+            seeds=tuple(_as_int("seeds", value) for value in seeds),
+            steps=_as_int("steps", merged["steps"]),
+            patience=_as_int("patience", merged["patience"]),
+            workers=_as_int("workers", merged["workers"]),
+            threads=_as_int("threads", merged["threads"]),
+            device=str(merged["device"]),
+        )
+
+    def to_dict(self) -> dict:
+        payload = {key: getattr(self, key) for key in CONFIG_FIELDS}
+        for key in _PATH_FIELDS:
+            payload[key] = str(payload[key])
+        payload["seeds"] = list(self.seeds)
+        return payload
+
+
+DEVICE_REQUEST = "cpu"
+_DEVICE_PLAN = None
+
+
+def _apply(config: Config) -> None:
+    """Publish one resolved configuration to the stage functions."""
+    global ROOT, REPO, EXP, CKPT, GRAPH, GRAPH_SHA, WARM, DATASET, HIER, CANDIDATE
+    global TRACE_SHA, EXPECTED_RECORDS, EXPECTED_SAMPLES, EXPECTED_SPLITS
+    global EXPECTED_UNIQUE_VAL, EXPECTED_ROOT_TRAIN, AI, PY, BASELINE_HPWL, SEEDS
+    global TRAIN_STEPS, PATIENCE, WORKERS, THREADS, DEVICE_REQUEST, _DEVICE_PLAN
+    ROOT, REPO = config.root, config.repo
+    EXP, CKPT = config.experiment, config.checkpoint
+    GRAPH, GRAPH_SHA = config.graph, config.graph_sha
+    WARM, DATASET, HIER = config.warm_start, config.dataset, config.hierarchy
+    CANDIDATE, TRACE_SHA = config.candidate, config.trace_sha
+    EXPECTED_RECORDS, EXPECTED_SAMPLES = config.expected_records, config.expected_samples
+    EXPECTED_SPLITS = dict(config.expected_splits)
+    EXPECTED_UNIQUE_VAL = config.expected_unique_val
+    EXPECTED_ROOT_TRAIN = config.expected_root_train
+    AI, PY = config.ai_placement, config.python
+    BASELINE_HPWL = config.baseline_hpwl
+    SEEDS = tuple(config.seeds)
+    TRAIN_STEPS, PATIENCE = config.steps, config.patience
+    WORKERS, THREADS = config.workers, config.threads
+    DEVICE_REQUEST = config.device
+    _DEVICE_PLAN = None
+
+
+_apply(Config.from_sources())
 
 STARTED = time.strftime("%Y-%m-%dT%H:%M:%S%z")
 
@@ -160,11 +346,8 @@ def load_json(path: Path) -> dict:
     return json.loads(path.read_text())
 
 
-_DEVICE_PLAN: dict | None = None
-
-
 def device_plan() -> dict:
-    """Resolve RKT_DEVICE once and pin the physical GPU for every child stage.
+    """Resolve the requested device once and pin the physical GPU for every child stage.
 
     The training and replay CLIs accept only "cpu"/"cuda". An explicit index in
     RKT_DEVICE (cuda:N) is therefore applied by restricting CUDA_VISIBLE_DEVICES
@@ -175,7 +358,7 @@ def device_plan() -> dict:
     global _DEVICE_PLAN
     if _DEVICE_PLAN is not None:
         return _DEVICE_PLAN
-    requested = os.environ.get("RKT_DEVICE", "cpu").strip().lower()
+    requested = (DEVICE_REQUEST or os.environ.get("RKT_DEVICE", "cpu")).strip().lower()
     visible = os.environ.get("CUDA_VISIBLE_DEVICES", "").strip()
     if requested == "cpu":
         plan = {
@@ -190,15 +373,15 @@ def device_plan() -> dict:
             listed = [part.strip() for part in visible.split(",") if part.strip()]
             if len(listed) != 1 or not listed[0].isdigit():
                 raise RuntimeError(
-                    "RKT_DEVICE=cuda requires one explicit GPU: use cuda:N "
+                    "device request cuda requires one explicit GPU: use cuda:N "
                     f"(CUDA_VISIBLE_DEVICES={visible!r})"
                 )
             index = listed[0]
         elif not index.isdigit():
-            raise RuntimeError(f"RKT_DEVICE={requested!r} does not carry an integer GPU index")
+            raise RuntimeError(f"device request {requested!r} does not carry an integer GPU index")
         elif visible and visible != index:
             raise RuntimeError(
-                f"RKT_DEVICE={requested!r} conflicts with CUDA_VISIBLE_DEVICES={visible!r}"
+                f"device request {requested!r} conflicts with CUDA_VISIBLE_DEVICES={visible!r}"
             )
         os.environ["CUDA_VISIBLE_DEVICES"] = index
         plan = {
@@ -208,7 +391,10 @@ def device_plan() -> dict:
             "physical_index": int(index),
         }
     else:
-        raise RuntimeError(f"unsupported RKT_DEVICE={requested!r}; use cpu or cuda:N")
+        raise RuntimeError(
+            f"unsupported device request {requested!r}; use cpu or cuda:N "
+            "(--device or RKT_DEVICE)"
+        )
     _DEVICE_PLAN = plan
     return plan
 
@@ -330,29 +516,71 @@ def trace_digest(path: Path) -> str:
     return hashlib.sha256(json.dumps(canonical, sort_keys=True).encode()).hexdigest()
 
 
+def _require_file(path: Path, label: str, config_key: str) -> Path:
+    if not path.is_file():
+        raise RuntimeError(
+            f"missing {label}: {path}; set '{config_key}' in the pipeline config (--config)"
+        )
+    return path
+
+
+def _require_executable(path: Path, label: str, config_key: str) -> Path:
+    _require_file(path, label, config_key)
+    if not os.access(path, os.X_OK):
+        raise RuntimeError(
+            f"{label} is not executable: {path}; fix its permissions or point "
+            f"'{config_key}' at a runnable path"
+        )
+    return path
+
+
+def _require_sha(path: Path, expected: str, config_key: str) -> str:
+    digest = sha256(path)
+    if digest != expected:
+        raise RuntimeError(
+            f"{config_key} sha256 mismatch: got {digest}, expected {expected}; "
+            f"update '{config_key}' in the pipeline config only for an intended artifact"
+        )
+    return digest
+
+
+def _expect(actual, expected, config_key: str, label: str) -> None:
+    if actual != expected:
+        raise RuntimeError(
+            f"{label}: found {actual!r}, expected {expected!r}; set '{config_key}' "
+            "in the pipeline config for an intended artifact"
+        )
+
+
 def preflight() -> dict:
     """Verify inputs and record the device decision with evidence."""
-    assert GRAPH.is_file(), f"missing graph {GRAPH}"
-    digest = sha256(GRAPH)
-    assert digest == GRAPH_SHA, f"graph sha256 mismatch: {digest}"
-    assert WARM.is_file(), f"missing warm-start checkpoint {WARM}"
-    assert AI.is_file(), f"missing ai-placement at {AI}"
+    _require_file(GRAPH, "graph", "graph")
+    digest = _require_sha(GRAPH, GRAPH_SHA, "graph_sha")
+    _require_file(WARM, "warm-start checkpoint", "warm_start")
+    _require_executable(AI, "ai-placement", "ai_placement")
+    _require_executable(PY, "pipeline interpreter", "python")
 
     trace = HIER / "trace.json.gz"
     manifest_path = DATASET / "manifest.json"
-    assert trace.is_file(), f"missing selected trace {trace}"
-    trace_sha = sha256(trace)
-    assert trace_sha == TRACE_SHA, f"trace sha256 mismatch: {trace_sha}"
-    assert manifest_path.is_file(), f"missing promoted dataset {manifest_path}"
+    _require_file(trace, "selected trace", "hierarchy")
+    trace_sha = _require_sha(trace, TRACE_SHA, "trace_sha")
+    _require_file(manifest_path, "promoted dataset manifest", "dataset")
     manifest = load_json(manifest_path)
     samples = manifest["samples"]
-    assert manifest["hierarchy"] == str(trace), "dataset manifest trace path is stale"
-    assert len(samples) == EXPECTED_SAMPLES, f"expected {EXPECTED_SAMPLES} samples"
+    if manifest["hierarchy"] != str(trace):
+        raise RuntimeError(
+            f"dataset manifest references {manifest['hierarchy']!r}, not {str(trace)!r}; "
+            "set 'dataset' and 'hierarchy' to a matching pair"
+        )
+    _expect(len(samples), EXPECTED_SAMPLES, "expected_samples", "sample count")
     counts = {split: sum(1 for r in samples if r["split"] == split) for split in EXPECTED_SPLITS}
-    assert counts == EXPECTED_SPLITS, f"split counts changed: {counts}"
-    assert manifest["statistics"]["records"] == EXPECTED_RECORDS
-    assert manifest["statistics"]["emitted"] == EXPECTED_SAMPLES
-    assert manifest["hierarchy_summary"]["local_graphs"] == EXPECTED_RECORDS
+    _expect(counts, EXPECTED_SPLITS, "expected_splits", "split counts")
+    _expect(manifest["statistics"]["records"], EXPECTED_RECORDS, "expected_records",
+            "dataset statistics.records")
+    _expect(manifest["statistics"]["emitted"], EXPECTED_SAMPLES, "expected_samples",
+            "dataset statistics.emitted")
+    _expect(manifest["hierarchy_summary"]["local_graphs"], EXPECTED_RECORDS,
+            "expected_records", "hierarchy_summary.local_graphs")
     unique_val = len(
         {
             r["record"]
@@ -360,16 +588,20 @@ def preflight() -> dict:
             if r["split"] == "val" and not r.get("diagnostic", False)
         }
     )
-    assert unique_val == EXPECTED_UNIQUE_VAL, f"expected {EXPECTED_UNIQUE_VAL} unique val records"
+    _expect(unique_val, EXPECTED_UNIQUE_VAL, "expected_unique_val",
+            "unique non-diagnostic validation records")
     root_train = [
         r
         for r in samples
         if r.get("root") and r["split"] == "train" and not r.get("diagnostic", False)
     ]
-    assert len(root_train) == EXPECTED_ROOT_TRAIN, "expected exactly one root training sample"
-    assert not any(
-        r.get("diagnostic", False) for r in samples if r["split"] == "train"
-    ), "diagnostic samples leaked into the training split"
+    _expect(len(root_train), EXPECTED_ROOT_TRAIN, "expected_root_train",
+            "root training samples")
+    if any(r.get("diagnostic", False) for r in samples if r["split"] == "train"):
+        raise RuntimeError(
+            "diagnostic samples leaked into the training split; "
+            "set 'dataset' to an intended promoted dataset"
+        )
     summary = manifest["hierarchy_summary"]
     devices = device_check()
     plan, target, probe = devices["device_plan"], devices["target"], devices["torch"]
@@ -380,7 +612,7 @@ def preflight() -> dict:
             f"({target['uuid']}, util {target['utilization']}, memory {target['memory_used']})"
         )
     else:
-        device_reason = "RKT_DEVICE=cpu; no GPU requested"
+        device_reason = "device request cpu; no GPU requested"
     payload = {
         "graph_sha256": digest,
         "hierarchy_candidate": {
@@ -424,17 +656,18 @@ def preflight() -> dict:
 def stage_hierarchy(p: Pipeline) -> dict:
     """Validate the promoted Phase-1 hierarchy; never rebuild L4/L6."""
     trace = HIER / "trace.json.gz"
-    if not trace.is_file():
-        raise RuntimeError(f"missing promoted candidate trace {trace}")
-    digest = sha256(trace)
-    if digest != TRACE_SHA:
-        raise RuntimeError(f"candidate trace sha256 mismatch: {digest}")
+    _require_file(trace, "promoted candidate trace", "hierarchy")
+    digest = _require_sha(trace, TRACE_SHA, "trace_sha")
     with gzip.open(trace, "rt", encoding="utf-8") as stream:
         payload = json.load(stream)
     summary = payload["summary"]
     records = payload["trace"]
     if len(records) != EXPECTED_RECORDS or summary["local_graphs"] != EXPECTED_RECORDS:
-        raise RuntimeError("candidate trace record count changed")
+        raise RuntimeError(
+            f"candidate trace record count changed (found {len(records)} records, "
+            f"summary {summary['local_graphs']}); set 'expected_records' for an "
+            "intended hierarchy"
+        )
     candidate = {
         "id": CANDIDATE,
         "trace": str(trace),
@@ -461,28 +694,32 @@ def stage_hierarchy(p: Pipeline) -> dict:
 def stage_dataset(p: Pipeline) -> dict:
     """Validate the promoted dataset; never regenerate it."""
     manifest_path = DATASET / "manifest.json"
-    if not manifest_path.is_file():
-        raise RuntimeError(f"missing promoted dataset manifest {manifest_path}; refusing to emit")
+    _require_file(manifest_path, "promoted dataset manifest", "dataset")
     manifest = load_json(manifest_path)
     if manifest.get("hierarchy") != str(HIER / "trace.json.gz"):
-        raise RuntimeError("promoted dataset does not reference the promoted trace")
-    if len(manifest["samples"]) != EXPECTED_SAMPLES:
-        raise RuntimeError("promoted dataset sample count changed")
+        raise RuntimeError(
+            "promoted dataset does not reference the promoted trace; set 'dataset' and "
+            "'hierarchy' to a matching pair"
+        )
+    _expect(len(manifest["samples"]), EXPECTED_SAMPLES, "expected_samples",
+            "promoted dataset sample count")
     counts = {
         split: sum(1 for r in manifest["samples"] if r["split"] == split)
         for split in EXPECTED_SPLITS
     }
-    if counts != EXPECTED_SPLITS:
-        raise RuntimeError(f"promoted dataset split counts changed: {counts}")
-    if manifest["statistics"]["records"] != EXPECTED_RECORDS:
-        raise RuntimeError("promoted dataset record count changed")
+    _expect(counts, EXPECTED_SPLITS, "expected_splits", "promoted dataset split counts")
+    _expect(manifest["statistics"]["records"], EXPECTED_RECORDS, "expected_records",
+            "promoted dataset record count")
     audit = audit_dataset()
     dataset_trace = manifest["hierarchy_summary"]
     if dataset_trace["local_graphs"] != audit["records"]:
         raise RuntimeError("dataset record count disagrees with its own hierarchy summary")
     write_json(EXP / "dataset-audit.json", audit)
     failures = [k for k in ("splits_disjoint", "loadable", "budget_ok", "coverage_ok") if not audit[k]]
-    assert not failures, f"dataset audit failed: {failures}"
+    if failures:
+        raise RuntimeError(
+            f"dataset audit failed: {failures}; set 'dataset' to an intended promoted dataset"
+        )
     p.log(f"using prebuilt dataset {DATASET}: {audit['samples']} samples")
     return {
         "candidate": CANDIDATE,
@@ -765,7 +1002,7 @@ def write_report(evaluation: dict, legal: dict) -> None:
         "",
         "## Device",
         "",
-        f"- Requested `RKT_DEVICE={plan['requested']}` -> CLI `--device {plan['cli_device']}`",
+        f"- Requested device `{plan['requested']}` -> CLI `--device {plan['cli_device']}`",
     ]
     if plan["cli_device"] == "cuda":
         lines += [
@@ -935,25 +1172,83 @@ def dry_run() -> dict:
     return result
 
 
-def main() -> int:
-    modes = [arg for arg in sys.argv[1:] if arg.startswith("--")]
-    if "--check-device" in modes:
+def _parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="run_corrected_pipeline.py",
+        description="Persistent, resumable, stage-gated RocketTile corrected pipeline.",
+    )
+    parser.add_argument(
+        "--config", type=Path, help=f"YAML/JSON pipeline profile (default: {_DEFAULT_CONFIG})"
+    )
+    parser.add_argument("--root", help="machine root holding experiments/, checkpoints/, datasets/")
+    parser.add_argument("--repo", help="repository working directory for child stages")
+    parser.add_argument("--experiment", help="experiment output directory")
+    parser.add_argument("--checkpoint", help="training checkpoint directory")
+    parser.add_argument("--graph", help="canonical netlist JSON/GZ")
+    parser.add_argument("--warm-start", dest="warm_start", help="warm-start checkpoint")
+    parser.add_argument("--dataset", help="promoted dataset directory")
+    parser.add_argument("--hierarchy", help="hierarchy directory containing trace.json.gz")
+    parser.add_argument("--candidate", help="hierarchy candidate id")
+    parser.add_argument("--ai-placement", dest="ai_placement", help="ai-placement executable")
+    parser.add_argument("--python", help="interpreter used for the torch device probe")
+    parser.add_argument("--device", help="cpu or cuda:N (default: RKT_DEVICE or profile)")
+    parser.add_argument("--steps", type=int, help="training updates (default: RKT_STEPS or profile)")
+    parser.add_argument("--patience", type=int)
+    parser.add_argument("--workers", type=int)
+    parser.add_argument("--threads", type=int)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--plan", action="store_true", help="validate inputs and print stage commands")
+    mode.add_argument("--check-device", action="store_true", help="check the requested device only")
+    mode.add_argument("--print-config", action="store_true", help="print the resolved configuration")
+    return parser
+
+
+def _cli_overrides(args: argparse.Namespace) -> dict:
+    return {
+        "root": args.root,
+        "repo": args.repo,
+        "experiment": args.experiment,
+        "checkpoint": args.checkpoint,
+        "graph": args.graph,
+        "warm_start": args.warm_start,
+        "dataset": args.dataset,
+        "hierarchy": args.hierarchy,
+        "candidate": args.candidate,
+        "ai_placement": args.ai_placement,
+        "python": args.python,
+        "device": args.device,
+        "steps": args.steps,
+        "patience": args.patience,
+        "workers": args.workers,
+        "threads": args.threads,
+    }
+
+
+def main(argv=None) -> int:
+    args = _parser().parse_args(argv)
+    try:
+        config = Config.from_sources(args.config, _cli_overrides(args))
+    except ConfigError as error:
+        print(f"configuration error: {error}", file=sys.stderr)
+        return 2
+    _apply(config)
+    if args.print_config:
+        print(json.dumps(config.to_dict(), indent=2))
+        return 0
+    if args.check_device:
         try:
             print(json.dumps(device_check(), indent=2))
         except Exception as error:
             print(f"device check failed: {error}", file=sys.stderr)
             return 3
         return 0
-    if "--plan" in modes:
+    if args.plan:
         try:
             dry_run()
         except Exception as error:
             print(f"plan failed: {error}", file=sys.stderr)
             return 1
         return 0
-    if modes:
-        print(f"unknown arguments: {modes}", file=sys.stderr)
-        return 2
     lock_path = EXP / "pipeline.lock"
     lock = lock_path.open("w")
     try:

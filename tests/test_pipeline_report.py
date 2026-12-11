@@ -150,7 +150,7 @@ def test_report_uses_phase1_hierarchy_and_device(tmp_path, monkeypatch):
     assert "| 2 | 631 |" in text
     assert "66116 unique, 0 duplicated, 0 missing movable" in text
     assert "CUDA_VISIBLE_DEVICES=2" in text
-    assert "Requested `RKT_DEVICE=cuda:2`" in text
+    assert "Requested device `cuda:2`" in text
     assert "NVIDIA A800 80GB PCIe" in text
     assert "New optimizer updates: 30000" in text
     assert "root updates: 60" in text

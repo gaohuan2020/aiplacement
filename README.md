@@ -10,6 +10,7 @@
 
 - [模型架构与训练方法](#模型架构与训练方法)
 - [聚类与分层展开](#聚类与分层展开)
+- [RocketTile 全芯片流程](#rockettile-全芯片流程)
 - [数据表示与构建](#数据表示与构建)
 - [评测方法](#评测方法)
 - [初步实验指标](#初步实验指标)
@@ -116,6 +117,76 @@ $$
 实现见 [hierarchy.py](src/ai_placement/hierarchy.py)、[clustering.py](src/ai_placement/clustering.py)、[legalize.py](src/ai_placement/legalize.py)。`hierarchy.json` 保存每层成员映射、区域、实际输入节点数和耗时，可以检查 `max_input_nodes <= budget`。
 
 簇中心 pin、合并上下文和面积切分属于近似。单个宏未必能装入分给它的局部区域，因此最终合法化允许跨区域移动。预算检查通过不等于布局一定可行；装箱失败会明确记录失败节点。少于 32 个节点的图可以直接处理，无需填充虚构对象。
+
+## RocketTile 全芯片流程
+
+本节描述 RocketTile 全芯片路径：同一套扩散采样器在分层局部图上推理，再由严格行/站点合法化输出。**当前结论只覆盖工程正确性与可复现性，没有真实 RocketTile 的签核、布线后 PPA 或工艺级 DRC 结论。**
+
+### 一致分层与 Frame 语义
+
+`consistent_hierarchy.py` 用同一套规则生成训练帧和推理帧，避免“训练在紧凑区域、推理在拉伸区域”的错配：
+
+1. 在参考布局上做平衡 kd 切分，再按 net 亲和度做带空间门限和簇大小上限的标签传播；`levels=0` 时按容量递归。
+2. 每条记录的子 Frame 由 `box_regions()` 以预测组中心为中心、按该组在父区域中的面积份额生成，而不是全局 guillotine 切片。
+3. **Frame 允许重叠，这是有意的上下文重叠。** 最终所有权不是几何的：树形划分保证每个可移动单元只属于一条记录的成员组；单元素组（叶子）是唯一写出坐标的位置。锚点是局部图的固定输入，永不写入最终 placement。
+4. 推理时 `_replay_shard` 把采样器的局部坐标一次性加上当前 Frame 原点；`assemble()` 统一检查跨 shard 重复、shard 内重复、越界索引、固定节点写入以及缺失/重复覆盖。
+
+因此，Frame 重叠不会产生重复或冲突的最终坐标；它可能产生物理重叠，由后续合法化消除。测试 `test_frame_contract.py`、`test_hierarchical_inference.py` 分别验证“每个可移动单元恰好一个叶子所有者”和“重叠 Frame 下装配仍唯一”。
+
+训练数据由同一条模拟父链生成（`_frame_plan`），按 depth-1 子树划分 train/val/test，根节点 copy 0 参与训练、其余 copy 只作验证诊断；验证选择按唯一记录、深度/子树/节点规模覆盖，不把同一记录的多份噪声副本当作独立样本。
+
+### Strict Legalization
+
+`ai-placement legalize-rows --strict` 在行装箱之上强制站点对齐和 core 包含，并由独立的 `verify_rows(strict=True)` 复核后再返回成功。**实际检查的内容**：
+
+| 检查 | Strict | Default |
+| --- | --- | --- |
+| 行归属（base 落在合法行） | 是 | 是 |
+| 可移动-可移动重叠 | 是 | 是 |
+| 可移动-固定对象/障碍重叠 | 是 | 是 |
+| 固定对象位置保持不变 | 是 | 是 |
+| 装箱成功（不允许静默丢单元） | 是 | 是 |
+| 站点对齐（推断或显式 site pitch/origin） | 是 | 否 |
+| core 包含（推断或显式 core） | 是 | 否 |
+
+**未建立的内容**：完整 foundry DRC、track 对齐、power rail 兼容性、基于 LEF/DEF 的物理签核。站点网格来自数据推断或显式参数；通过 strict verifier 不等于设计可签核。输出 JSON 的 `scope` 字段会同时记录 `implemented` 与 `not_established`。严格模式失败时返回非零退出码，不会降级为 default 模式。
+
+### Global Abacus（实验性）
+
+`global_abacus.py` 是独立的候选合法化器，**仍标记为 experimental**，不替代默认/严格合法化器：
+
+1. 以 `(row, x-band)` 为候选箱做整单元行分配，行容量与 band 容量都是硬约束；固定对象和 Macro 障碍先从未占用站点中扣除。
+2. 在障碍切出的 free-site segment 上做 Abacus 簇/中位数装箱；行内放不下的单元在真实 free segment 上做有界修复。
+3. 任何无法放置的单元进入 `unplaced`，`packing_success=false`；最终结果再由 `verify_rows(strict=True)` 独立检查。
+4. 报告区分 Stage A 的行/band 记账与装箱后的 `final_rows`；两者不混用。
+
+该实现是确定性有界贪心，**不声称全局最优或 HPWL 最优**。脚本 `scripts/run_global_abacus.py` 在非法结果上返回退出码 2，metrics 中写入 `status: experimental` 和 `optimality_claim: none`。
+
+```bash
+uv run --no-sync python scripts/run_global_abacus.py \
+  data/processed/rockettile.json results/my-inference/placement.npz \
+  --output results/my-abacus --bands 4
+```
+
+### 流水线配置与运行
+
+编排入口 `operations/run_corrected_pipeline.py` 只保留可复用流水线逻辑：机器路径、实验目录、完整性阈值（graph/trace SHA、样本数、split、baseline HPWL）与运行预算（seeds、steps、patience、workers、threads）在 `operations/configs/rockettile-phase1-1530.yaml`；batch size、学习率、采样步数与验证频率等算法超参数仍是代码常量。相对路径按 `root` 解析，`root` 默认取仓库上两级目录，也可显式覆盖：
+
+```bash
+# 查看最终解析结果，不触碰实验目录
+uv run --no-sync python operations/run_corrected_pipeline.py --config operations/configs/my-machine.yaml --print-config
+
+# 校验输入、设备与各阶段命令；不写实验/checkpoint 目录
+uv run --no-sync python operations/run_corrected_pipeline.py --config operations/configs/my-machine.yaml --plan
+
+# 只检查显式请求的设备
+uv run --no-sync python operations/run_corrected_pipeline.py --config operations/configs/my-machine.yaml --check-device
+
+# 正式运行（阶段可恢复）
+uv run --no-sync python operations/run_corrected_pipeline.py --config operations/configs/my-machine.yaml
+```
+
+配置优先级为 CLI > `RKT_*` 环境变量 > 配置文件 > 内置默认值。Graph SHA、trace SHA、样本数、split 计数、唯一验证记录数和 baseline HPWL 都是显式完整性检查：换了数据或层级就必须更新配置，而不是静默放宽。常用覆盖项：`--root`、`--experiment`、`--checkpoint`、`--dataset`、`--hierarchy`、`--graph`、`--warm-start`、`--ai-placement`、`--python`、`--device`、`--steps`、`--workers`、`--threads`。
 
 ## 数据表示与构建
 
@@ -538,12 +609,13 @@ uv lock --check
 uv lock --check --project runtimes/ct
 ```
 
-本机最近一次完整回归为 **43 passed**。覆盖八种 pin 方向、多端加权 HPWL、固定点、障碍、边界、格式与索引、簇成员、节点预算、参考坐标隔离、不可行装箱、严格权重加载、断点恢复，以及已安装后端的原生 CT / TILOS / DREAMPlace 集成。缺少可选运行时或源码时，相关集成测试会跳过，因此新环境的通过/跳过数可能不同。
+本机最近一次完整回归为 **131 passed, 5 skipped**（CPU）。覆盖八种 pin 方向、多端加权 HPWL、固定点、障碍、边界、格式与索引、簇成员、节点预算、参考坐标隔离、不可行装箱、严格权重加载、断点恢复、流水线配置解析、RocketTile 一致分层/Frame 所有权、分层装配坐标提升、严格行/站点合法化、Global Abacus 容量与障碍子行，以及已安装后端的原生 CT / TILOS / DREAMPlace 集成。5 个跳过项都来自可选运行时未安装（CT uv runtime、原生 DREAMPlace、上游 fixtues），不是 GPU 资源缺失。缺少可选运行时或源码时，相关集成测试会跳过，因此新环境的通过/跳过数可能不同。
 
 ```text
 src/ai_placement/               规范网表、导入导出、聚类、分层、扩散、合法化、细化、指标、CLI
 scripts/                       上游版本获取、数据生成、训练对照、作者流程、CT worker 与构建
 configs/                       多预算、多种子的实验配置
+operations/                    RocketTile 修正流水线编排；operations/configs/ 存放机器/实验配置
 runtimes/ct/                   独立 uv 项目、锁文件、DREAMPlace 兼容补丁
 tests/                         正确性与原生集成测试
 docs/experiments/2026-11-11/    纳入 Git 的精简实验快照与图表
@@ -563,6 +635,10 @@ results/                       模型权重、完整布局、日志与实验产�
 - 分层簇形状、区域分配和外部连接都是近似；扩散引导尚未完整表示所有固定宏矩形障碍。
 - 本地几何与合法化适合几百到几千个布局对象；未验证百万标准单元的直接处理、工艺级详细放置或布线后时序与功耗。
 - hMETIS、Google 原始 PLC 和完整 IBM/ISPD 基准尚未在本机验证。TILOS 分数、RUDY 代理和 Google PLC 分数需要分别报告。
+- **Global Abacus 仍是实验性候选合法化器**，只表示有界贪心行分配 + Abacus 装箱，不表示全局最优或 HPWL 最优；需要真实 RocketTile 的端到端验证后才能提升结论。
+- 一致分层允许 Frame 重叠（有意的上下文重叠）；最终所有权唯一，但物理重叠依赖后续严格合法化消除，尚无形式化的重叠上界保证。
+- Strict Legalization 只检查站点对齐、core 包含、行/固定对象重叠和装箱成功；站点网格来自数据推断或显式参数。它不覆盖 foundry DRC、track/power-rail 或 LEF/DEF 签核。
+- RocketTile 流水线的完整性阈值（SHA、样本数、split、baseline HPWL）是实验配置的一部分；更换数据或层级时必须显式更新配置，不能沿用旧值。
 
 ## 参考与版本
 

@@ -1,5 +1,10 @@
 #!/usr/bin/env python
-"""Run the isolated global-assignment + Abacus candidate on one placement."""
+"""EXPERIMENTAL: run the global-assignment + Abacus candidate on one placement.
+
+The candidate is not the production legalizer and makes no optimality claim.
+Exit code 0 means the independent strict verifier and every capacity/packing
+check passed; 2 means the candidate failed and no weaker mode was substituted.
+"""
 
 from __future__ import annotations
 
@@ -52,6 +57,8 @@ def main(argv: list[str] | None = None) -> int:
     utilization = demand / np.maximum(capacity, 1.0)
     data = {
         "candidate": "global-abacus",
+        "status": "experimental",
+        "optimality_claim": "none; bounded greedy assignment plus Abacus packing",
         "netlist": str(Path(args.netlist).resolve()),
         "placement": str(Path(args.placement).resolve()),
         "bands": args.bands,

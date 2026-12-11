@@ -245,6 +245,12 @@ def assemble(graph: Netlist, trace: list, shard_files: list[Path]) -> tuple[np.n
             ids, xy = data["ids"], data["xy"]
         if len(ids) != len(xy):
             raise ValueError(f"shard {path} id/coordinate length mismatch")
+        if len(ids) and (int(ids.min()) < 0 or int(ids.max()) >= len(graph.nodes)):
+            raise ValueError(f"shard {path} contains out-of-range node indices")
+        if np.unique(ids).size != len(ids):
+            raise ValueError(f"shard {path} repeats a node within the shard")
+        if graph.fixed[ids].any():
+            raise ValueError(f"shard {path} places a fixed node")
         if covered[ids].any():
             raise ValueError(f"shard {path} repeats an already placed node")
         covered[ids] += 1

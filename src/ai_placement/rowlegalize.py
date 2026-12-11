@@ -6,11 +6,22 @@ have a strict physical regularity: every one of the 66,116 movable cells is exac
 That grid is inferred from the data itself, cross-checked against the fixed standard
 cells, and used as the packing substrate.
 
-Packing is exact, not approximate: each movable cell is placed in one row at its
-exact height, movable-movable overlaps are impossible by construction, and fixed
-object boxes are subtracted per row before placement. What this does *not* certify
-is site alignment, track alignment, power-rail alignment or DRC - those require the
-original LEF/DEF, which the recovered archive does not contain.
+Two modes share this module:
+
+``default`` (``legalize_rows``) preserves the historical row packing: exact row
+membership, continuous x coordinates and canvas-wide free space.
+
+``strict`` (``legalize_rows_strict``) additionally requires exact alignment to the
+inferred or explicitly supplied site lattice and full containment in the core, and
+fails closed instead of dropping a cell.
+
+What strict mode *does* check, independently re-verified by ``verify_rows``:
+site alignment on that lattice, core containment, row membership, movable-movable
+overlap, movable-fixed/blockage overlap, fixed-object preservation and packing
+success.  What it does *not* establish: full foundry DRC, track alignment,
+power-rail compatibility, or LEF/DEF-based physical signoff.  Those require the
+original technology and layout files, which the recovered archive does not
+contain.  Passing the strict verifier is not a signoff claim.
 """
 
 from __future__ import annotations
@@ -21,6 +32,29 @@ import math
 import numpy as np
 
 from .netlist import Netlist, placement_array
+
+STRICT_IMPLEMENTED_CHECKS = (
+    "site_alignment",
+    "core_containment",
+    "row_membership",
+    "movable_movable_overlap",
+    "fixed_object_overlap",
+    "fixed_preservation",
+    "packing_success",
+)
+DEFAULT_IMPLEMENTED_CHECKS = (
+    "row_membership",
+    "movable_movable_overlap",
+    "fixed_object_overlap",
+    "fixed_preservation",
+    "packing_success",
+)
+STRICT_NOT_ESTABLISHED = (
+    "foundry_drc",
+    "track_alignment",
+    "power_rail_compatibility",
+    "lef_def_signoff",
+)
 
 
 def infer_row_grid(graph: Netlist, tolerance: float = 1e-6) -> dict:

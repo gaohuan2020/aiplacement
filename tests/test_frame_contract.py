@@ -194,3 +194,16 @@ def test_root_diagnostics_do_not_enter_selection(rocket_like):
     assert not any(r.get("root") for r in val)
     selected = validation_records(val, 3)
     assert not ({r["path"] for r in diagnostics} & {r["path"] for r in selected})
+
+
+def test_every_movable_cell_has_exactly_one_leaf_owner(rocket_like):
+    graph, trace, *_ = rocket_like
+    owners = {}
+    for record in trace:
+        for group in record["members"]:
+            if len(group) == 1:
+                owners[group[0]] = owners.get(group[0], 0) + 1
+    movable = set(np.flatnonzero(~graph.fixed).tolist())
+    assert owners
+    assert set(owners) == movable
+    assert set(owners.values()) == {1}

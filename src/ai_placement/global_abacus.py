@@ -1,8 +1,10 @@
-"""Global capacity-aware row assignment followed by Abacus packing.
+"""EXPERIMENTAL: global capacity-aware row assignment followed by Abacus packing.
 
-This is an isolated candidate legalizer.  It does not replace the existing
-greedy/default or strict legalizers; callers opt in through
-:func:`legalize_global_abacus`.
+Status: experimental.  This is an isolated candidate legalizer used to
+investigate capacity-aware legalization on RocketTile; it is not validated as
+the production legalizer and makes no global-optimality or HPWL-optimality
+claim.  It does not replace the existing greedy/default or strict legalizers;
+callers opt in through :func:`legalize_global_abacus`.
 
 The algorithm has two stages:
 
@@ -764,6 +766,8 @@ def legalize_global_abacus(
     )
     report = {
         "mode": "global-abacus",
+        "status": "experimental",
+        "optimality_claim": "none; bounded greedy assignment plus Abacus packing",
         "accounting_note": (
             "assigned_rows/assigned_bands/row_used_sites/band_used_sites are Stage A; "
             "packing.final_rows and packing.final_row_demand_sites are post-packing"

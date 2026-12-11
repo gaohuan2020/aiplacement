@@ -247,3 +247,93 @@ def test_slice_region_rule_is_unchanged_by_the_translation():
     expected = _regions(members, graph, region, local)
     assert _child_frames(record, region, local, graph, "slice") == expected
     assert _child_frames(record, region, local + np.asarray(region[:2]), graph, "slice") == expected
+
+
+def test_assembly_rejects_duplicate_ids_within_one_shard(tmp_path):
+    graph = grid_design(cells=6)
+    movable = np.flatnonzero(~graph.fixed)
+    path = tmp_path / "duplicate.npz"
+    np.savez_compressed(
+        path,
+        ids=np.array([movable[0], movable[0]], dtype=np.int64),
+        xy=np.zeros((2, 2)),
+    )
+    with pytest.raises(ValueError, match="within the shard"):
+        assemble(graph, [], [path])
+
+
+def test_shard_lifts_local_coordinates_by_frame_origin(tmp_path):
+    graph = grid_design(cells=30)
+    trace = mini_trace(graph, budget=8, context=2)
+    _parent, slot, _children = setup_context(graph, trace, anchor=2)
+    _CTX["region_rule"] = "box"
+    root = trace[0]
+    root_xy = np.tile(
+        [0.85 * graph.width, 0.85 * graph.height], (len(root["members"]), 1)
+    )
+    frames = _child_frames(root, tuple(root["region"]), root_xy, graph, "box")
+    shard = max(
+        (
+            record["index"]
+            for record in trace
+            if record["depth"] == 1 and all(len(group) == 1 for group in record["members"])
+        ),
+        key=lambda index: frames[slot[index]][0] + frames[slot[index]][1],
+    )
+    frame = frames[slot[shard]]
+    assert frame[0] > 0 and frame[1] > 0
+
+    recorded = {}
+
+    def sampler(coarse, seed):
+        xy = deterministic_sampler(coarse, seed)
+        recorded[seed] = xy.copy()
+        return xy
+
+    _CTX["sampler"] = sampler
+    path = tmp_path / "shard.npz"
+    _replay_shard(shard, root_xy, str(path))
+    with np.load(path) as data:
+        ids, xy = data["ids"], data["xy"]
+    assert ids.tolist() == [group[0] for group in trace[shard]["members"]]
+    local = recorded[shard][: len(ids)]
+    np.testing.assert_allclose(xy, local + np.asarray(frame[:2]))
+
+
+def test_overlapping_box_frames_keep_one_final_owner_per_cell(tmp_path):
+    graph = grid_design(cells=30)
+    trace = mini_trace(graph, budget=8, context=2)
+    _parent, _slot, _children = setup_context(graph, trace, anchor=2)
+    _CTX["region_rule"] = "box"
+    root = trace[0]
+    # Predicting every root group at one point deliberately overlaps the frames.
+    root_xy = np.tile([0.6 * graph.width, 0.6 * graph.height], (len(root["members"]), 1))
+    frames = _child_frames(root, tuple(root["region"]), root_xy, graph, "box")
+
+    def overlap(a, b):
+        return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
+
+    assert any(
+        overlap(frames[i], frames[j])
+        for i in range(len(frames))
+        for j in range(i + 1, len(frames))
+    )
+
+    files = [tmp_path / "root_leaves.npz"]
+    write_root_leaves(files[0], graph, trace, root_xy, "box")
+    for record in trace:
+        if record["depth"] != 1:
+            continue
+        path = tmp_path / f"shard_{record['index']:04d}.npz"
+        _replay_shard(record["index"], root_xy, str(path))
+        files.append(path)
+    placement, detail = assemble(graph, trace, sorted(files))
+    assert detail["missing"] == 0 and detail["duplicated"] == 0
+    assert detail["movable_placed"] == int((~graph.fixed).sum())
+    assert np.isfinite(placement).all()
+
+    owners = []
+    for path in files:
+        with np.load(path) as data:
+            owners.extend(data["ids"].tolist())
+    assert sorted(owners) == sorted(np.flatnonzero(~graph.fixed).tolist())

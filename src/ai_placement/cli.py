@@ -154,7 +154,11 @@ def main(argv=None):
     rows.add_argument(
         "--strict",
         action="store_true",
-        help="Enforce site alignment and core containment in addition to rows",
+        help=(
+            "Enforce site alignment, core containment, row/fixed-object overlap and "
+            "packing success, then fail closed if the independent verifier disagrees. "
+            "Not a foundry DRC or LEF/DEF signoff."
+        ),
     )
     rows.add_argument("--site-pitch", type=float, help="Site pitch in DBU (default: infer)")
     rows.add_argument("--site-origin", type=float, help="Site origin in DBU (default: infer)")
@@ -368,7 +372,7 @@ def main(argv=None):
         data["placement_hpwl"] = hpwl(g, placement)
         dump_json(Path(args.output) / "metrics.json", data)
     elif args.command == "legalize-rows":
-        from .rowlegalize import infer_row_grid, legalize_rows, strict_layout_grid, verify_rows
+        from . import rowlegalize
 
         g = Netlist.load(args.netlist)
         with np.load(args.placement, allow_pickle=False) as data:
@@ -384,7 +388,7 @@ def main(argv=None):
         ):
             raise SystemExit("strict grid options require --strict")
         if args.strict:
-            grid = strict_layout_grid(
+            grid = rowlegalize.strict_layout_grid(
                 g,
                 core=args.core,
                 site_pitch=args.site_pitch,
@@ -396,10 +400,10 @@ def main(argv=None):
                 "net_aware": not args.no_net_aware,
             }
         else:
-            grid = infer_row_grid(g)
+            grid = rowlegalize.infer_row_grid(g)
             mode = "default"
             options = {}
-        xy, packing = legalize_rows(
+        xy, packing = rowlegalize.legalize_rows(
             g,
             source,
             grid,
@@ -407,7 +411,7 @@ def main(argv=None):
             mode=mode,
             **options,
         )
-        verification = verify_rows(g, xy, grid, strict=args.strict)
+        verification = rowlegalize.verify_rows(g, xy, grid, strict=args.strict)
         site_checked = bool(verification["site_checked"])
         core_checked = bool(verification["core_checked"])
         overall_legal = bool(
@@ -431,6 +435,14 @@ def main(argv=None):
         np.savez_compressed(out, xy=xy, fixed=g.fixed)
         data = {
             "mode": mode,
+            "scope": {
+                "implemented": list(
+                    rowlegalize.STRICT_IMPLEMENTED_CHECKS if mode == "strict"
+                    else rowlegalize.DEFAULT_IMPLEMENTED_CHECKS
+                ),
+                "not_established": list(rowlegalize.STRICT_NOT_ESTABLISHED),
+                "note": "passing strict legalization is not a foundry signoff",
+            },
             "grid": grid,
             "packing": packing,
             "verification": verification,
