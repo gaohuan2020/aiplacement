@@ -7,8 +7,10 @@ are explicit adaptations, not a claim of matching the paper's trained results.
 
 from __future__ import annotations
 
+import hashlib
 import importlib
 import json
+import shutil
 import sys
 import time
 from pathlib import Path
@@ -158,7 +160,13 @@ def potentials(x, graph, device, cached=None):
 
 class Sampler:
     def __init__(
-        self, checkpoint, steps=50, guidance="joint", device=None, upstream="vendor/chipdiffusion"
+        self,
+        checkpoint,
+        steps=50,
+        guidance="joint",
+        device=None,
+        upstream="vendor/chipdiffusion",
+        threads=4,
     ):
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         saved = torch.load(checkpoint, map_location=self.device, weights_only=True)
@@ -172,6 +180,7 @@ class Sampler:
         if guidance not in ("none", "legality", "joint") or not 1 <= steps <= 1000:
             raise ValueError("Invalid guidance or sampling step count")
         self.steps, self.guidance = steps, guidance
+        self.threads = threads
         self.checkpoint = str(Path(checkpoint).resolve())
         self.trained_steps = saved["trained_steps"]
 
@@ -179,7 +188,7 @@ class Sampler:
         if len(graph.nodes) > 128:
             raise ValueError("Sampler graph exceeds 128-node budget")
         device = self.device
-        torch.set_num_threads(4)
+        torch.set_num_threads(self.threads)
         cond = condition(graph, device, self.model.config["conditioning_v2"])
         cached = potential_data(graph, device)
         generator = torch.Generator(device=device).manual_seed(seed)
@@ -216,6 +225,23 @@ class Sampler:
         return (x[0].cpu().numpy() + 1) / 2 * [graph.width, graph.height]
 
 
+def _training_samples(samples):
+    """Training split only; diagnostic copies are evaluation-only."""
+    return [r for r in samples if r["split"] == "train" and not r.get("diagnostic", False)]
+
+
+def _root_training_sample(records):
+    """The one real root training copy, or None when the dataset has no root."""
+    roots = [r for r in records if r.get("root") and not r.get("diagnostic", False)]
+    if len(roots) > 1:
+        raise ValueError(f"Expected at most one root training sample, found {len(roots)}")
+    return roots[0] if roots else None
+
+
+def _root_update(global_step, every):
+    return every > 0 and global_step % every == 0
+
+
 def train(
     dataset,
     output,
@@ -231,24 +257,37 @@ def train(
     validation_every=50,
     validation_samples=8,
     validation_balanced=False,
+    root_every=500,
+    init_from=None,
+    patience=0,
+    checkpoint_every=0,
     **ablations,
 ):
     if min(steps, batch_size, cache_size, validation_every, validation_samples) < 1:
         raise ValueError(
             "Positive training steps, batch size, cache and validation settings required"
         )
+    if root_every < 0:
+        raise ValueError("root_every must be zero (disabled) or positive")
+    if checkpoint_every < 0:
+        raise ValueError("checkpoint_every must be zero (disabled) or positive")
     device = device or "cuda"
     if device == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA training requested but no CUDA device is available")
     if device == "cuda":
         torch.cuda.reset_peak_memory_stats()
+    import os
+
     torch.manual_seed(seed)
-    torch.set_num_threads(4)
+    torch.set_num_threads(int(os.environ.get("AI_PLACEMENT_THREADS", "4")))
     rng = np.random.default_rng(seed)
     root = Path(dataset)
     manifest = json.loads((root / "manifest.json").read_text())
-    train_records = [r for r in manifest["samples"] if r["split"] == "train"]
-    val_records = [r for r in manifest["samples"] if r["split"] == "val"]
+    train_records = _training_samples(manifest["samples"])
+    val_records = [
+        r for r in manifest["samples"] if r["split"] == "val" and not r.get("diagnostic", False)
+    ]
+    diagnostic_records = [r for r in manifest["samples"] if r.get("diagnostic", False)]
     if not train_records or not val_records:
         raise ValueError("Separate nonempty train and val splits required")
     if {r["fingerprint"] for r in train_records} & {r["fingerprint"] for r in val_records}:
@@ -261,15 +300,45 @@ def train(
 
     conditioning_v2 = ablations.get("conditioning_v2", False)
     cache = ConditionCache(root, device, conditioning_v2, capacity=cache_size)
+    root_record = _root_training_sample(train_records) if root_every else None
+    root_active = bool(root_every and root_record is not None)
+    root_cond = cache.get(root_record) if root_active else None
+    random_records = train_records
+    if root_active:
+        random_records = [r for r in train_records if r["path"] != root_record["path"]]
+        if not random_records:
+            raise ValueError("Periodic root training requires non-root training records")
     val_conds = [
         cache.get(r)
         for r in validation_records(val_records, validation_samples, validation_balanced)
     ]
+    diagnostic_conds = [cache.get(r) for r in diagnostic_records]
     model = Denoiser(size, device, upstream, **ablations)
     if str(next(model.parameters()).device).split(":")[0] != device:
         raise RuntimeError("Model parameters are not on the requested training device")
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     trained = 0
+    initialization = {"method": "random", "seed": seed}
+    if resume and init_from:
+        raise ValueError("resume and init_from are mutually exclusive")
+    if init_from:
+        initial = torch.load(init_from, map_location=device, weights_only=True)
+        saved_config = {"conditioning_v2": False, **initial["model_config"]}
+        if saved_config != model.config:
+            raise ValueError(
+                f"Warm-start architecture mismatch: {saved_config} != {model.config}"
+            )
+        incompatible = model.load_state_dict(initial["model"], strict=True)
+        if incompatible.missing_keys or incompatible.unexpected_keys:
+            raise ValueError(f"Warm-start state dict mismatch: {incompatible}")
+        initialization = {
+            "method": "warm-start",
+            "checkpoint": str(Path(init_from).resolve()),
+            "checkpoint_steps": int(initial["trained_steps"]),
+            "checkpoint_sha256": hashlib.sha256(Path(init_from).read_bytes()).hexdigest(),
+            "optimizer": "fresh Adam (optimizer state not inherited)",
+            "rng": "fresh (RNG state not inherited)",
+        }
     if resume:
         state = torch.load(resume, map_location=device, weights_only=True)
         saved_config = {"conditioning_v2": False, **state["model_config"]}
@@ -284,16 +353,36 @@ def train(
         rng.bit_generator.state = json.loads(state["numpy_rng"])
         if device == "cuda" and "cuda_rng" in state:
             torch.cuda.set_rng_state_all([s.cpu() for s in state["cuda_rng"]])
+    if initialization["method"] == "random" and not resume:
+        digest = hashlib.sha256()
+        for name, tensor in model.state_dict().items():
+            value = tensor.detach().cpu().contiguous()
+            digest.update(f"{name}:{value.dtype}:{tuple(value.shape)}:".encode())
+            digest.update(value.numpy().tobytes())
+        initialization["initial_parameters_sha256"] = digest.hexdigest()
     alpha = cosine_schedule(device=device)
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
     if (output / "latest.pt").exists() and not resume:
         raise FileExistsError("Checkpoint exists; use --resume or a new output directory")
     history = state["history"] if resume else []
+    best_val = min((r["val_loss"] for r in history), default=float("inf"))
+    root_updates = int(history[-1].get("root_updates", 0)) if history else 0
+    root_loss_sum = 0.0
+    root_loss_count = 0
+    root_loss_last = None
+    stale = 0
+    early_stopped = False
+    interval_checkpoints = []
     start = time.perf_counter()
     for step in range(1, steps + 1):
         model.train()
-        cond = cache.get(train_records[int(rng.integers(len(train_records)))])
+        global_step = trained + step
+        use_root = root_active and _root_update(global_step, root_every)
+        if use_root:
+            cond = root_cond
+        else:
+            cond = cache.get(random_records[int(rng.integers(len(random_records)))])
         x0 = cond.reference.unsqueeze(0).expand(batch_size, -1, -1)
         t = torch.randint(0, 1000, (batch_size,), device=device)
         noise = torch.randn_like(x0)
@@ -304,11 +393,25 @@ def train(
         loss = (prediction[:, ~cond.fixed] - noise[:, ~cond.fixed]).square().mean()
         if not torch.isfinite(loss):
             raise FloatingPointError("Nonfinite denoising loss")
+        loss_value = float(loss.detach())
+        if use_root:
+            root_updates += 1
+            root_loss_sum += loss_value
+            root_loss_count += 1
+            root_loss_last = loss_value
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
         optimizer.step()
-        if step == 1 or (trained + step) % validation_every == 0 or step == steps:
+        interval_checkpoint = bool(
+            checkpoint_every and global_step % checkpoint_every == 0
+        )
+        if (
+            step == 1
+            or global_step % validation_every == 0
+            or interval_checkpoint
+            or step == steps
+        ):
             model.eval()
             # Independent validation noise and no gradient update on held-out graphs.
             with torch.no_grad(), torch.random.fork_rng(devices=[0] if device == "cuda" else []):
@@ -322,21 +425,43 @@ def train(
                     noisy[:, c.fixed] = c.reference[c.fixed]
                     pred = model(noisy, tval, c)
                     val_losses.append(float((pred[:, ~c.fixed] - eps[:, ~c.fixed]).square().mean()))
+                # Root diagnostics are reported but never select the checkpoint:
+                # the root copy used for training has the same input as these.
+                diagnostic_losses = []
+                for c in diagnostic_conds:
+                    tval = torch.tensor([500], device=device)
+                    eps = torch.randn((1, len(c.x), 2), device=device)
+                    a = alpha[tval][:, None, None]
+                    noisy = a.sqrt() * c.reference[None] + (1 - a).sqrt() * eps
+                    noisy[:, c.fixed] = c.reference[c.fixed]
+                    pred = model(noisy, tval, c)
+                    diagnostic_losses.append(
+                        float((pred[:, ~c.fixed] - eps[:, ~c.fixed]).square().mean())
+                    )
+            root_train_loss = (
+                float(root_loss_sum / root_loss_count) if root_loss_count else None
+            )
             record = {
-                "step": trained + step,
-                "train_loss": float(loss.detach()),
+                "step": global_step,
+                "train_loss": loss_value,
                 "val_loss": float(np.mean(val_losses)),
+                "root_val_loss": float(np.mean(diagnostic_losses)) if diagnostic_losses else None,
+                "root_updates": int(root_updates),
+                "root_train_loss": root_train_loss,
+                "root_train_loss_last": root_loss_last,
                 "seconds": time.perf_counter() - start,
             }
             history.append(record)
             print(json.dumps(record), flush=True)
+            root_loss_sum = 0.0
+            root_loss_count = 0
             payload = {
                 "format": "ai-placement-v1",
                 "model_config": model.config,
                 "upstream_sha": UPSTREAM_SHA,
                 "model": model.state_dict(),
                 "optimizer": optimizer.state_dict(),
-                "trained_steps": trained + step,
+                "trained_steps": global_step,
                 "dataset_manifest": manifest,
                 "seed": seed,
                 "training_config": {
@@ -346,8 +471,17 @@ def train(
                     "validation_every": validation_every,
                     "validation_samples": validation_samples,
                     "validation_balanced": validation_balanced,
+                    "root_every": root_every,
+                    "root_active": root_active,
+                    "root_training_records": 1 if root_record else 0,
+                    "root_training_path": root_record["path"] if root_record else None,
+                    "non_root_training_records": len(random_records),
+                    "root_diagnostic_records": len(diagnostic_conds),
+                    "checkpoint_every": checkpoint_every,
                 },
                 "training_device": device,
+                "initialization": initialization,
+                "early_stopping": {"patience": patience, "stale_validations": stale},
                 "gpu_name": torch.cuda.get_device_name() if device == "cuda" else None,
                 "torch_version": str(torch.__version__),
                 "cuda_version": torch.version.cuda,
@@ -369,10 +503,21 @@ def train(
             temporary = output / "latest.tmp"
             torch.save(payload, temporary)
             temporary.replace(output / "latest.pt")
+            if interval_checkpoint:
+                interval = output / f"step-{global_step:06d}.pt"
+                if interval.exists():
+                    raise FileExistsError(f"Interval checkpoint exists: {interval}")
+                interval_tmp = output / f"step-{global_step:06d}.tmp"
+                shutil.copyfile(output / "latest.pt", interval_tmp)
+                interval_tmp.replace(interval)
+                interval_checkpoints.append(str(interval))
             if record["val_loss"] <= min(r["val_loss"] for r in history):
-                import shutil
-
                 shutil.copyfile(output / "latest.pt", output / "best-denoising.pt")
+            if record["val_loss"] < best_val:
+                best_val = record["val_loss"]
+                stale = 0
+            else:
+                stale += 1
             (output / "history.json").write_text(json.dumps(history, indent=2) + "\n")
             progress = output / "progress.tmp"
             progress.write_text(
@@ -387,11 +532,31 @@ def train(
                 + "\n"
             )
             progress.replace(output / "progress.json")
+            if patience and stale >= patience:
+                early_stopped = True
+                print(
+                    json.dumps(
+                        {
+                            "early_stop": True,
+                            "step": global_step,
+                            "val_loss": record["val_loss"],
+                            "best_val_loss": best_val,
+                        }
+                    ),
+                    flush=True,
+                )
+                break
     return {
         "checkpoint": str(output / "latest.pt"),
-        "trained_steps": trained + steps,
+        "trained_steps": global_step,
+        "early_stopped": early_stopped,
+        "initialization": initialization,
         "parameters": sum(p.numel() for p in model.parameters()),
         "training_graphs": len(train_records),
+        "root_every": root_every,
+        "root_active": root_active,
+        "root_updates": int(root_updates),
+        "checkpoints": interval_checkpoints,
         "condition_cache": {
             "capacity": cache_size,
             "resident": len(cache.items),

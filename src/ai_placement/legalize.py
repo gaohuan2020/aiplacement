@@ -32,19 +32,25 @@ def legalize(graph: Netlist, xy: np.ndarray) -> tuple[np.ndarray, dict]:
             free = []
             return
         a = np.array(updated)
-        keep = []
         # Larger rectangles first, so exact duplicates are also removed.
-        for i in np.argsort(-((a[:, 2] - a[:, 0]) * (a[:, 3] - a[:, 1])), kind="stable"):
+        # Vectorized containment test; identical result to the former per-tuple any().
+        order = np.argsort(-((a[:, 2] - a[:, 0]) * (a[:, 3] - a[:, 1])), kind="stable")
+        keep_arr = np.empty((len(order), 4), dtype=a.dtype)
+        n_keep = 0
+        for i in order:
             r = a[i]
-            if not any(
-                r[0] >= s[0] - eps
-                and r[1] >= s[1] - eps
-                and r[2] <= s[2] + eps
-                and r[3] <= s[3] + eps
-                for s in keep
-            ):
-                keep.append(tuple(r))
-        free = keep
+            if n_keep:
+                k = keep_arr[:n_keep]
+                if np.any(
+                    (k[:, 0] <= r[0] + eps)
+                    & (k[:, 1] <= r[1] + eps)
+                    & (k[:, 2] >= r[2] - eps)
+                    & (k[:, 3] >= r[3] - eps)
+                ):
+                    continue
+            keep_arr[n_keep] = r
+            n_keep += 1
+        free = [tuple(v) for v in keep_arr[:n_keep]]
 
     for b in graph.blockages:
         subtract(b)

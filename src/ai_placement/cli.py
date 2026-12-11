@@ -107,6 +107,14 @@ def main(argv=None):
     train.add_argument("--seed", type=int, default=0)
     train.add_argument("--lr", type=float, default=2e-4)
     train.add_argument("--resume")
+    train.add_argument("--init-from", help="Warm start: load model weights strictly, fresh optimizer")
+    train.add_argument("--patience", type=int, default=0, help="Stop after N validations without improvement")
+    train.add_argument(
+        "--checkpoint-every",
+        type=int,
+        default=0,
+        help="Keep an independent step-NNNNNN.pt every N steps; 0 keeps only latest/best",
+    )
     train.add_argument(
         "--device",
         choices=["cpu", "cuda"],
@@ -118,8 +126,87 @@ def main(argv=None):
     train.add_argument("--validation-every", type=int, default=50)
     train.add_argument("--validation-samples", type=int, default=8)
     train.add_argument("--validation-balanced", action="store_true")
+    train.add_argument(
+        "--root-every",
+        type=int,
+        default=500,
+        help="Force the real root training graph every N global steps; 0 disables",
+    )
+    replay = sub.add_parser("replay-hierarchy")
+    replay.add_argument("netlist")
+    replay.add_argument("trace")
+    replay.add_argument("--checkpoint", required=True)
+    replay.add_argument("--output", required=True)
+    replay.add_argument("--workers", type=int, default=8)
+    replay.add_argument("--sampling-steps", type=int, default=50)
+    replay.add_argument("--guidance", choices=["none", "legality", "joint"], default="joint")
+    replay.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    replay.add_argument("--seed", type=int, default=0)
+    replay.add_argument("--threads", type=int, default=1)
+    replay.add_argument("--upstream", default="vendor/chipdiffusion")
+    replay.add_argument("--no-resume", action="store_true")
+    replay.add_argument("--region-rule", choices=["slice", "box"], default="slice")
+    rows = sub.add_parser("legalize-rows")
+    rows.add_argument("netlist")
+    rows.add_argument("placement")
+    rows.add_argument("--output", required=True)
+    rows.add_argument("--max-row-search", type=int, default=64)
+    rows.add_argument(
+        "--strict",
+        action="store_true",
+        help="Enforce site alignment and core containment in addition to rows",
+    )
+    rows.add_argument("--site-pitch", type=float, help="Site pitch in DBU (default: infer)")
+    rows.add_argument("--site-origin", type=float, help="Site origin in DBU (default: infer)")
+    rows.add_argument(
+        "--core",
+        type=float,
+        nargs=4,
+        metavar=("X0", "Y0", "X1", "Y1"),
+        help="Core rectangle in netlist coordinates (default: metadata)",
+    )
+    rows.add_argument(
+        "--row-penalty",
+        type=float,
+        default=None,
+        help="Strict mode cost per spilled row, in row pitches (default: 0.5)",
+    )
+    rows.add_argument(
+        "--no-net-aware",
+        action="store_true",
+        help="Strict mode: place at the input position instead of net-median targets",
+    )
+    spatial = sub.add_parser("spatial-dataset")
+    spatial.add_argument("netlist")
+    spatial.add_argument("--output", required=True)
+    spatial.add_argument("--capacity", type=int, default=120)
+    spatial.add_argument("--anchor-limit", type=int, default=8)
+    spatial.add_argument("--seed", type=int, default=0)
+    spatial.add_argument("--val-fraction", type=float, default=0.125)
+    spatial.add_argument("--test-fraction", type=float, default=0.125)
     for ablation in ["attention", "encodings", "mlp"]:
         train.add_argument(f"--no-{ablation}", action="store_true")
+    hier = sub.add_parser("consistent-hierarchy")
+    hier.add_argument("netlist")
+    hier.add_argument("--output", required=True, help="Directory for trace.json.gz and audit")
+    hier.add_argument("--budget", type=int, default=128)
+    hier.add_argument("--context-nodes", type=int, default=8)
+    hier.add_argument("--levels", type=int, default=4)
+    hier.add_argument("--max-groups", type=int, default=120)
+    hier.add_argument("--seed", type=int, default=0)
+    hier.add_argument("--refine-rounds", type=int, default=2)
+    hier.add_argument("--gate", type=float, default=0.12)
+    hier.add_argument("--max-imbalance", type=float, default=1.35)
+    ds = sub.add_parser("consistent-dataset")
+    ds.add_argument("netlist")
+    ds.add_argument("--trace", required=True)
+    ds.add_argument("--output", required=True)
+    ds.add_argument("--copies", type=int, default=4)
+    ds.add_argument("--noise", type=float, default=0.03)
+    ds.add_argument("--anchor-limit", type=int, default=8)
+    ds.add_argument("--seed", type=int, default=0)
+    ds.add_argument("--val-fraction", type=float, default=0.125)
+    ds.add_argument("--test-fraction", type=float, default=0.125)
     run = sub.add_parser("experiment")
     run.add_argument("config")
     args = p.parse_args(argv)
@@ -255,6 +342,151 @@ def main(argv=None):
         data = evaluate(Netlist.load(args.netlist), np.load(args.placement, allow_pickle=False))
         if args.output:
             dump_json(args.output, data)
+    elif args.command == "replay-hierarchy":
+        from .hierarchical_inference import replay
+
+        g = Netlist.load(args.netlist)
+        data = replay(
+            args.netlist,
+            args.trace,
+            args.checkpoint,
+            args.output,
+            workers=args.workers,
+            steps=args.sampling_steps,
+            guidance=args.guidance,
+            device=args.device,
+            seed=args.seed,
+            threads=args.threads,
+            upstream=args.upstream,
+            resume=not args.no_resume,
+            region_rule=args.region_rule,
+        )
+        from .metrics import hpwl
+
+        placement = np.load(Path(args.output) / "placement.npz", allow_pickle=False)["xy"]
+        data["reference_hpwl"] = hpwl(g, g.positions)
+        data["placement_hpwl"] = hpwl(g, placement)
+        dump_json(Path(args.output) / "metrics.json", data)
+    elif args.command == "legalize-rows":
+        from .rowlegalize import infer_row_grid, legalize_rows, strict_layout_grid, verify_rows
+
+        g = Netlist.load(args.netlist)
+        with np.load(args.placement, allow_pickle=False) as data:
+            source = data["xy"] if data.files and "xy" in data.files else data["arr_0"]
+        from .metrics import hpwl
+
+        if not args.strict and (
+            args.core is not None
+            or args.site_pitch is not None
+            or args.site_origin is not None
+            or args.row_penalty is not None
+            or args.no_net_aware
+        ):
+            raise SystemExit("strict grid options require --strict")
+        if args.strict:
+            grid = strict_layout_grid(
+                g,
+                core=args.core,
+                site_pitch=args.site_pitch,
+                site_origin=args.site_origin,
+            )
+            mode = "strict"
+            options = {
+                "row_penalty": 0.5 if args.row_penalty is None else args.row_penalty,
+                "net_aware": not args.no_net_aware,
+            }
+        else:
+            grid = infer_row_grid(g)
+            mode = "default"
+            options = {}
+        xy, packing = legalize_rows(
+            g,
+            source,
+            grid,
+            max_row_search=args.max_row_search,
+            mode=mode,
+            **options,
+        )
+        verification = verify_rows(g, xy, grid, strict=args.strict)
+        site_checked = bool(verification["site_checked"])
+        core_checked = bool(verification["core_checked"])
+        overall_legal = bool(
+            mode == "strict"
+            and verification["legal"]
+            and site_checked
+            and core_checked
+            and verification["site_misaligned"] == 0
+            and verification["core_violations"] == 0
+        )
+        legalization = {
+            "mode": mode,
+            "site_checked": site_checked,
+            "core_checked": core_checked,
+            "site_misaligned": verification["site_misaligned"],
+            "core_violations": verification["core_violations"],
+            "legal": overall_legal,
+        }
+        out = Path(args.output)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(out, xy=xy, fixed=g.fixed)
+        data = {
+            "mode": mode,
+            "grid": grid,
+            "packing": packing,
+            "verification": verification,
+            "legalization": legalization,
+            "reference_hpwl": hpwl(g, g.positions),
+            "pre_legalization_hpwl": hpwl(g, source),
+            "legalized_hpwl": hpwl(g, xy),
+        }
+        dump_json(out.with_suffix(".json"), data)
+        if not overall_legal and mode == "strict":
+            raise SystemExit(f"strict legalization failed for {out}: {legalization}")
+    elif args.command == "spatial-dataset":
+        from .spatial_data import build_spatial_reference_dataset
+
+        data = build_spatial_reference_dataset(
+            Netlist.load(args.netlist),
+            args.output,
+            capacity=args.capacity,
+            anchor_limit=args.anchor_limit,
+            seed=args.seed,
+            val_fraction=args.val_fraction,
+            test_fraction=args.test_fraction,
+        )
+    elif args.command == "consistent-hierarchy":
+        from .consistent_hierarchy import audit_compactness, build_hierarchy, save_hierarchy
+
+        g = Netlist.load(args.netlist)
+        trace, summary = build_hierarchy(
+            g,
+            budget=args.budget,
+            context_nodes=args.context_nodes,
+            levels=args.levels,
+            max_groups=args.max_groups,
+            seed=args.seed,
+            refine_rounds=args.refine_rounds,
+            gate=args.gate,
+            max_imbalance=args.max_imbalance,
+        )
+        summary["compactness"] = audit_compactness(g, trace, rule=summary.get("region_rule", "box"))
+        data = save_hierarchy(trace, summary, Path(args.output) / "trace.json.gz")
+        print(json.dumps({"trace": str(data), **summary}, indent=2, allow_nan=False))
+        return
+    elif args.command == "consistent-dataset":
+        from .consistent_hierarchy import emit_consistent_dataset
+
+        data = emit_consistent_dataset(
+            Netlist.load(args.netlist),
+            args.trace,
+            args.output,
+            copies=args.copies,
+            noise=args.noise,
+            anchor_limit=args.anchor_limit,
+            seed=args.seed,
+            val_fraction=args.val_fraction,
+            test_fraction=args.test_fraction,
+        )
     elif args.command == "train":
         from .diffusion import train
 
@@ -276,6 +508,10 @@ def main(argv=None):
             validation_every=args.validation_every,
             validation_samples=args.validation_samples,
             validation_balanced=args.validation_balanced,
+            root_every=args.root_every,
+            init_from=args.init_from,
+            patience=args.patience,
+            checkpoint_every=args.checkpoint_every,
         )
     else:
         from .experiments import run

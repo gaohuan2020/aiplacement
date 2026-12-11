@@ -13,20 +13,97 @@ from .conditioning import condition_arrays
 from .netlist import Netlist
 
 
+def _selection_identity(record):
+    """Identity of the hierarchy record, shared by its different copies."""
+    if "record" in record:
+        return ("record", int(record["record"]))
+    if "fingerprint" in record:
+        return ("fingerprint", str(record["fingerprint"]))
+    if "path" in record:
+        return ("path", str(record["path"]))
+    return ("row", id(record))
+
+
+def _representative_order(record):
+    return (
+        int(record.get("copy", 0)),
+        str(record.get("path", record.get("index", ""))),
+        int(record.get("nodes", 0)),
+        int(record.get("depth", -1)),
+    )
+
+
+def _diversity_key(record, seen_depths, seen_subtrees, seen_sizes):
+    depth = record.get("depth")
+    subtree = record.get("parent_id")
+    size = int(record["nodes"])
+    return (
+        0 if depth is not None and depth not in seen_depths else 1,
+        0 if subtree is not None and subtree not in seen_subtrees else 1,
+        0 if size not in seen_sizes else 1,
+        -size,
+        str(record.get("path", record.get("index", ""))),
+        int(record.get("copy", 0)),
+    )
+
+
 def validation_records(records, count, balanced=False):
-    if not balanced:
-        return records[:count]
-    groups = {}
+    """Deterministic validation selection over unique hierarchy records.
+
+    Copies of one hierarchy record are not independent validation examples, so
+    only the lowest-copy representative is eligible.  `balanced=False` round-
+    robins over available depth-1 subtrees; `balanced=True` round-robins over
+    exact node counts (the documented size-coverage mode).  Within a bucket the
+    next record maximizes new depth, subtree and node-size coverage.  If `count`
+    reaches the number of unique records, every unique record is returned.
+    """
+    if count < 1 or not records:
+        return []
+
+    unique: dict[tuple, dict] = {}
     for record in records:
-        groups.setdefault(record["nodes"], []).append(record)
-    chosen = []
-    for i in range(max(map(len, groups.values()), default=0)):
-        for n in sorted(groups):
-            if i < len(groups[n]):
-                chosen.append(groups[n][i])
-                if len(chosen) == count:
-                    return chosen
-    return chosen
+        key = _selection_identity(record)
+        current = unique.get(key)
+        if current is None or _representative_order(record) < _representative_order(current):
+            unique[key] = record
+    records = list(unique.values())
+
+    groups: dict[object, list[dict]] = {}
+    if balanced:
+        for record in records:
+            groups.setdefault(int(record["nodes"]), []).append(record)
+        buckets = [groups[size] for size in sorted(groups, reverse=True)]
+    else:
+        for record in records:
+            groups.setdefault(str(record.get("parent_id", "")), []).append(record)
+        buckets = [groups[subtree] for subtree in sorted(groups, key=str)]
+
+    picks: list[dict] = []
+    seen_depths: set = set()
+    seen_subtrees: set = set()
+    seen_sizes: set = set()
+    while len(picks) < count:
+        advanced = False
+        for bucket in buckets:
+            if not bucket:
+                continue
+            record = min(
+                bucket,
+                key=lambda r: _diversity_key(r, seen_depths, seen_subtrees, seen_sizes),
+            )
+            bucket.remove(record)
+            picks.append(record)
+            advanced = True
+            if record.get("depth") is not None:
+                seen_depths.add(record["depth"])
+            if record.get("parent_id") is not None:
+                seen_subtrees.add(record["parent_id"])
+            seen_sizes.add(int(record["nodes"]))
+            if len(picks) == count:
+                return picks
+        if not advanced:
+            break
+    return picks
 
 
 class ConditionCache:

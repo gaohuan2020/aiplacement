@@ -91,3 +91,56 @@ def test_resume_restores_optimizer_and_random_state(tmp_path):
     assert resumed["trained_steps"] == 4
     for name in whole["model"]:
         torch.testing.assert_close(whole["model"][name], resumed["model"][name], rtol=0, atol=0)
+
+
+def test_interval_checkpoints_are_complete_and_loadable(tmp_path):
+    if not Path("vendor/chipdiffusion/diffusion").exists():
+        pytest.skip("fetch author source first")
+    from ai_placement.diffusion import train
+
+    make_dataset(tmp_path / "data", counts=[8], train_count=2, val_count=1, test_count=0)
+    result = train(
+        tmp_path / "data",
+        tmp_path / "out",
+        steps=4,
+        batch_size=2,
+        device="cpu",
+        validation_every=2,
+        checkpoint_every=2,
+    )
+    intervals = sorted((tmp_path / "out").glob("step-*.pt"))
+    assert [p.name for p in intervals] == ["step-000002.pt", "step-000004.pt"]
+    assert result["checkpoints"] == [str(p) for p in intervals]
+    assert not (tmp_path / "out/step-000001.pt").exists()
+
+    payload = torch.load(intervals[0], weights_only=True)
+    assert payload["trained_steps"] == 2
+    assert payload["training_config"]["checkpoint_every"] == 2
+    assert payload["initialization"]["method"] == "random"
+    assert len(payload["initialization"]["initial_parameters_sha256"]) == 64
+    assert payload["optimizer"]["state"] and payload["dataset_manifest"]["samples"]
+    latest = torch.load(tmp_path / "out/latest.pt", weights_only=True)
+    final = torch.load(intervals[-1], weights_only=True)
+    assert final["trained_steps"] == latest["trained_steps"] == 4
+    for name in latest["model"]:
+        torch.testing.assert_close(final["model"][name], latest["model"][name], rtol=0, atol=0)
+
+
+def test_checkpoint_every_zero_keeps_no_interval_files(tmp_path):
+    if not Path("vendor/chipdiffusion/diffusion").exists():
+        pytest.skip("fetch author source first")
+    from ai_placement.diffusion import train
+
+    make_dataset(tmp_path / "data", counts=[8], train_count=2, val_count=1, test_count=0)
+    result = train(
+        tmp_path / "data",
+        tmp_path / "out",
+        steps=2,
+        batch_size=2,
+        device="cpu",
+        validation_every=1,
+    )
+    assert result["checkpoints"] == []
+    assert not list((tmp_path / "out").glob("step-*.pt"))
+    assert (tmp_path / "out/latest.pt").is_file()
+    assert (tmp_path / "out/best-denoising.pt").is_file()
